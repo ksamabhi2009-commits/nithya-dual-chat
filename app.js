@@ -1,133 +1,112 @@
 
-// MADHU PENNEM GAMING DASHBOARD
+const layout = document.getElementById("layout");
+const display = document.getElementById("display");
 
-const $ = (id) => document.getElementById(id);
+const container = document.querySelector(".container");
 
-const streams = $("streams");
+const panels = [
+  "generalPanel",
+  "settingsPanel",
+  "kickPanel",
+  "youtubePanel"
+];
 
-// 1. Layout controls
-document.querySelectorAll("[data-layout]").forEach(button => {
-  button.addEventListener("click", () => {
-    streams.classList.remove("stacked");
+const videoInput = document.getElementById("videoId");
+const youtubeChat = document.getElementById("youtubeChat");
+const youtubePlaceholder =
+  document.getElementById("youtubePlaceholder");
 
-    if (button.dataset.layout === "stacked") {
-      streams.classList.add("stacked");
-    }
-  });
-});
+// Change dashboard layout
+function updateLayout() {
+  container.classList.remove("side-by-side", "stacked");
 
-// 2. Platform controls
-document.querySelectorAll("[data-show]").forEach(button => {
-  button.addEventListener("click", () => {
-    streams.classList.remove("kick-only", "youtube-only");
-
-    if (button.dataset.show === "kick") {
-      streams.classList.add("kick-only");
-    }
-
-    if (button.dataset.show === "youtube") {
-      streams.classList.add("youtube-only");
-    }
-  });
-});
-
-// 3. Hide logo
-$("hideLogo").addEventListener("click", () => {
-  document.body.classList.toggle("hide-logo");
-});
-
-// 4. Hide top bar
-$("hideBar").addEventListener("click", () => {
-  document.body.classList.toggle("hide-bar");
-});
-
-// 5. Show all
-$("showAll").addEventListener("click", () => {
-  document.querySelectorAll(".panel, .platform-panel")
-    .forEach(panel => panel.classList.remove("hidden-panel"));
-});
-
-// 6. Hide all
-$("hideAll").addEventListener("click", () => {
-  document.querySelectorAll(".panel, .platform-panel")
-    .forEach(panel => panel.classList.add("hidden-panel"));
-});
-
-// 7. Reset dashboard
-$("resetDashboard").addEventListener("click", () => {
-  document.body.classList.remove("hide-logo", "hide-bar");
-
-  streams.classList.remove(
-    "stacked",
-    "kick-only",
-    "youtube-only"
-  );
-
-  document.querySelectorAll(".panel, .platform-panel")
-    .forEach(panel => panel.classList.remove("hidden-panel"));
-});
-
-// 8. Kick chat reload
-document.querySelectorAll(".reloadChat").forEach(button => {
-  button.addEventListener("click", () => {
-
-    if (button.dataset.chat === "kick") {
-      const frame = $("kickChat");
-      frame.src = frame.src;
-    }
-
-    if (button.dataset.chat === "youtube") {
-      const frame = $("youtubeChatFrame");
-
-      if (frame) {
-        frame.src = frame.src;
-      }
-    }
-
-  });
-});
-
-// 9. Load YouTube chat
-$("loadYoutubeChat").addEventListener("click", () => {
-
-  const videoId = $("youtubeVideoId").value.trim();
-  const chat = $("youtubeChat");
-
-  if (!videoId) {
-    chat.textContent = "Please enter a YouTube live video ID.";
-    return;
+  if (layout.value === "side") {
+    container.classList.add("side-by-side");
   }
+
+  if (layout.value === "stack") {
+    container.classList.add("stacked");
+  }
+}
+
+// Show or hide chat platforms
+function updateDisplay() {
+  document.getElementById("kickPanel").style.display =
+    display.value === "youtube" ? "none" : "block";
+
+  document.getElementById("youtubePanel").style.display =
+    display.value === "kick" ? "none" : "block";
+}
+
+// Show every dashboard panel
+function showAll() {
+  panels.forEach(id => {
+    document.getElementById(id).style.display = "block";
+  });
+
+  display.value = "both";
+  updateDisplay();
+}
+
+// Hide every dashboard panel
+function hideAll() {
+  panels.forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
+}
+
+// Reset dashboard
+function resetDashboard() {
+  panels.forEach(id => {
+    document.getElementById(id).style.display = "block";
+  });
+
+  layout.value = "auto";
+  display.value = "both";
+
+  updateLayout();
+  updateDisplay();
+}
+
+// Load YouTube live chat
+function loadYouTubeChat() {
+  const videoId = videoInput.value.trim();
 
   if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
-    chat.textContent = "Please enter a valid 11-character YouTube video ID.";
+    alert("Please enter a valid 11-character YouTube video ID.");
     return;
   }
 
-  const frame = document.createElement("iframe");
+  const domain = window.location.hostname;
 
-  frame.id = "youtubeChatFrame";
-  frame.title = "Madhu Pennem YouTube Live Chat";
-  frame.src =
+  youtubeChat.src =
     "https://www.youtube.com/live_chat?v=" +
     encodeURIComponent(videoId) +
-    "&embed_domain=saipavan1361.github.io";
+    "&embed_domain=" +
+    encodeURIComponent(domain);
 
-  frame.allowFullscreen = true;
+  youtubeChat.hidden = false;
+  youtubePlaceholder.hidden = true;
+}
 
-  chat.replaceChildren(frame);
+// Event listeners
+layout.addEventListener("change", updateLayout);
+display.addEventListener("change", updateDisplay);
 
-});
+document.getElementById("showAll")
+  .addEventListener("click", showAll);
 
-// 10. Initial statistics
-$("followers").textContent = "API connection needed";
-$("totalViewers").textContent = "API connection needed";
-$("subscribers").textContent = "API connection needed";
+document.getElementById("hideAll")
+  .addEventListener("click", hideAll);
 
-$("kickViewers").textContent = "API connection needed";
-$("youtubeViewers").textContent = "API connection needed";
-$("youtubeLikes").textContent = "API connection needed";
+document.getElementById("reset")
+  .addEventListener("click", resetDashboard);
 
-$("kickStatus").textContent = "Channel selected";
-$("youtubeStatus").textContent = "Channel selected";
+document.getElementById("loadVideo")
+  .addEventListener("click", loadYouTubeChat);
 
-console.log("Madhu Pennem Gaming dashboard loaded!");
+// Start dashboard
+updateLayout();
+updateDisplay();
+
+console.log("MADHU PENNEM GAMING dashboard ready!");
