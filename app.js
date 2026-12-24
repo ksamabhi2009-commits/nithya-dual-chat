@@ -1,11 +1,11 @@
 
-// NITHYA GAMING DASHBOARD
+// MADHU PENNEM GAMING DASHBOARD
 
 const $ = (id) => document.getElementById(id);
 
 const streams = $("streams");
 
-// Layout controls
+// 1. Layout controls
 document.querySelectorAll("[data-layout]").forEach(button => {
   button.addEventListener("click", () => {
     streams.classList.remove("stacked");
@@ -16,7 +16,7 @@ document.querySelectorAll("[data-layout]").forEach(button => {
   });
 });
 
-// Platform visibility
+// 2. Platform controls
 document.querySelectorAll("[data-show]").forEach(button => {
   button.addEventListener("click", () => {
     streams.classList.remove("kick-only", "youtube-only");
@@ -31,29 +31,29 @@ document.querySelectorAll("[data-show]").forEach(button => {
   });
 });
 
-// Hide logo
+// 3. Hide logo
 $("hideLogo").addEventListener("click", () => {
   document.body.classList.toggle("hide-logo");
 });
 
-// Hide top bar
+// 4. Hide top bar
 $("hideBar").addEventListener("click", () => {
   document.body.classList.toggle("hide-bar");
 });
 
-// Show all panels
+// 5. Show all
 $("showAll").addEventListener("click", () => {
   document.querySelectorAll(".panel, .platform-panel")
     .forEach(panel => panel.classList.remove("hidden-panel"));
 });
 
-// Hide all panels
+// 6. Hide all
 $("hideAll").addEventListener("click", () => {
   document.querySelectorAll(".panel, .platform-panel")
     .forEach(panel => panel.classList.add("hidden-panel"));
 });
 
-// Reset dashboard
+// 7. Reset dashboard
 $("resetDashboard").addEventListener("click", () => {
   document.body.classList.remove("hide-logo", "hide-bar");
 
@@ -67,33 +67,67 @@ $("resetDashboard").addEventListener("click", () => {
     .forEach(panel => panel.classList.remove("hidden-panel"));
 });
 
-// Reload chats
+// 8. Kick chat reload
 document.querySelectorAll(".reloadChat").forEach(button => {
   button.addEventListener("click", () => {
-    const type = button.dataset.chat;
 
-    if (type === "kick") {
+    if (button.dataset.chat === "kick") {
       const frame = $("kickChat");
       frame.src = frame.src;
     }
 
-    if (type === "youtube") {
-      $("youtubeChat").textContent =
-        "Select a live stream to load YouTube chat.";
+    if (button.dataset.chat === "youtube") {
+      const frame = $("youtubeChatFrame");
+
+      if (frame) {
+        frame.src = frame.src;
+      }
     }
+
   });
 });
 
-// Initial status
-$("kickStatus").textContent = "Connection pending";
-$("youtubeStatus").textContent = "API setup needed";
+// 9. Load YouTube chat
+$("loadYoutubeChat").addEventListener("click", () => {
 
-$("followers").textContent = "Not connected";
-$("totalViewers").textContent = "Not connected";
-$("subscribers").textContent = "Not connected";
+  const videoId = $("youtubeVideoId").value.trim();
+  const chat = $("youtubeChat");
 
-$("kickViewers").textContent = "Not connected";
-$("youtubeViewers").textContent = "Not connected";
-$("youtubeLikes").textContent = "Not connected";
+  if (!videoId) {
+    chat.textContent = "Please enter a YouTube live video ID.";
+    return;
+  }
 
-console.log("Nithya Gaming dashboard loaded!");
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+    chat.textContent = "Please enter a valid 11-character YouTube video ID.";
+    return;
+  }
+
+  const frame = document.createElement("iframe");
+
+  frame.id = "youtubeChatFrame";
+  frame.title = "Madhu Pennem YouTube Live Chat";
+  frame.src =
+    "https://www.youtube.com/live_chat?v=" +
+    encodeURIComponent(videoId) +
+    "&embed_domain=saipavan1361.github.io";
+
+  frame.allowFullscreen = true;
+
+  chat.replaceChildren(frame);
+
+});
+
+// 10. Initial statistics
+$("followers").textContent = "API connection needed";
+$("totalViewers").textContent = "API connection needed";
+$("subscribers").textContent = "API connection needed";
+
+$("kickViewers").textContent = "API connection needed";
+$("youtubeViewers").textContent = "API connection needed";
+$("youtubeLikes").textContent = "API connection needed";
+
+$("kickStatus").textContent = "Channel selected";
+$("youtubeStatus").textContent = "Channel selected";
+
+console.log("Madhu Pennem Gaming dashboard loaded!");
