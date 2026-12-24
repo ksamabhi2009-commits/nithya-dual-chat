@@ -1,290 +1,178 @@
 
+  
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
-}
-
-:root {
-  --background: #101114;
-  --panel: #1b1d22;
-  --panel2: #25272e;
-  --border: #383b43;
-  --text: #f5f5f5;
-  --muted: #a5a5aa;
-  --kick: #53fc18;
-  --youtube: #ff3535;
-  --accent: #f0a52b;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
+  background: #080808;
+  color: white;
   font-family: Arial, sans-serif;
-  padding: 14px;
+  padding: 20px;
 }
 
-button, select, a {
-  font: inherit;
+.header {
+  text-align: center;
+  padding: 30px 10px;
+  border-bottom: 2px solid #ff8c00;
 }
 
-button {
-  background: #30333b;
-  color: white;
-  border: 1px solid #484b55;
-  padding: 9px 13px;
-  border-radius: 6px;
-  cursor: pointer;
+.header h1 {
+  color: #ff8c00;
+  font-size: 32px;
+  letter-spacing: 2px;
 }
 
-button:active {
-  background: #444853;
+.header p {
+  color: #aaa;
+  margin-top: 10px;
 }
 
-.topbar {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 18px;
-  border-radius: 9px;
+.buttons {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: center;
   gap: 15px;
+  margin: 25px 0;
   flex-wrap: wrap;
-  margin-bottom: 15px;
 }
 
-.topbar h1 {
-  font-size: 25px;
-  letter-spacing: 1px;
-  color: var(--accent);
-}
-
-.topbar p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.topbar nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.topbar a,
-.chat-panel a {
-  color: white;
+.buttons a {
   text-decoration: none;
-  background: #30333b;
-  padding: 9px;
+  color: white;
+  background: #ff7900;
+  padding: 13px 22px;
   border-radius: 6px;
-  font-size: 12px;
-}
-
-.settings,
-.panel,
-.platform-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 16px;
-  margin-bottom: 15px;
-}
-
-.settings summary {
-  cursor: pointer;
   font-weight: bold;
-  color: var(--accent);
 }
 
-.settings-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 15px;
+.buttons a:nth-child(2) {
+  background: #e60000;
 }
 
-h2 {
-  font-size: 17px;
-  margin-bottom: 13px;
-}
-
-h3 {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.stats-grid {
+.stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
 }
 
-.stat-card {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px 12px;
+.stat {
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 25px 10px;
   text-align: center;
 }
 
-.stat-card h2 {
-  color: var(--muted);
+.stat h3 {
   font-size: 13px;
+  color: #aaa;
 }
 
-.stat-card p {
-  font-size: 25px;
+.stat p {
+  color: #ff8c00;
+  font-size: 27px;
+  margin-top: 15px;
   font-weight: bold;
-  color: var(--accent);
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 17px;
+  background: #171717;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 25px 0;
 }
 
-.controls label,
-.stream-select label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: bold;
+.controls h2 {
+  color: #ff8c00;
+  margin-bottom: 15px;
 }
 
-.stream-select {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.controls label {
+  margin-right: 8px;
+  color: #ddd;
 }
 
-select {
-  background: var(--panel2);
+.controls select {
+  background: #252525;
   color: white;
-  border: 1px solid var(--border);
   padding: 10px;
-  border-radius: 6px;
-  max-width: 100%;
+  border: 1px solid #555;
+  border-radius: 5px;
+  margin: 5px 15px 5px 0;
 }
 
-.streams {
+.chat-container {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-.platform-panel {
+.chat-box {
+  background: #171717;
+  padding: 15px;
+  border: 1px solid #333;
+  border-radius: 10px;
   min-width: 0;
 }
 
-.platform-panel[data-platform="kick"] > h2 {
-  color: var(--kick);
+.chat-box h2 {
+  color: #ff8c00;
+  margin-bottom: 15px;
 }
 
-.platform-panel[data-platform="youtube"] > h2 {
-  color: var(--youtube);
-}
-
-.platform-panel > p {
-  background: var(--panel2);
-  border-radius: 7px;
-  padding: 16px;
-  margin-bottom: 16px;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.chat-panel {
-  background: var(--panel2);
-  padding: 12px;
-  border-radius: 8px;
-}
-
-.chat-panel h2 {
-  margin-bottom: 12px;
-}
-
-.chat-panel button,
-.chat-panel a {
-  display: inline-block;
-  margin: 0 5px 12px 0;
-}
-
-.chat-panel iframe {
-  display: block;
+.chat-box iframe {
   width: 100%;
-  height: 520px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
+  height: 500px;
+  border: none;
   background: #111;
 }
 
-#youtubeChat {
-  min-height: 120px;
-  color: var(--muted);
-  padding: 15px;
+.placeholder {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  color: #aaa;
+  text-align: center;
+}
+
+.placeholder a {
+  color: white;
+  background: #e60000;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 5px;
 }
 
 footer {
   text-align: center;
-  padding: 15px;
+  color: #777;
+  padding: 30px 0;
 }
 
-.streams.stacked {
+@media (max-width: 750px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+}
+
+.chat-container.stacked {
   grid-template-columns: 1fr;
 }
 
-.streams.kick-only [data-platform="youtube"],
-.streams.youtube-only [data-platform="kick"] {
-  display: none;
+.chat-container.side {
+  grid-template-columns: 1fr 1fr;
 }
-
-body.hide-logo .topbar h1 {
-  display: none;
-}
-
-body.hide-bar .topbar {
-  display: none;
-}
-
-.hidden-panel {
-  display: none !important;
-}
-
-@media(max-width: 700px) {
-  body {
-    padding: 8px;
-  }
-
-  .topbar {
-    align-items: flex-start;
-  }
-
-  .topbar h1 {
-    font-size: 21px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .streams {
-    grid-template-columns: 1fr;
-  }
-
-  .chat-panel iframe {
-    height: 450px;
-  }
-
-  .controls button {
-    font-size: 12px;
-  }
-}
-
