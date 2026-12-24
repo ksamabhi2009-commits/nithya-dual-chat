@@ -1,56 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nithya Gaming - Dual Chat</title>
+  <title>NITHYA GAMING | Live Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+
+<header class="topbar">
+  <div>
     <h1>NITHYA GAMING</h1>
-    <p>LIVE STREAM DASHBOARD</p>
-  </header>
+    <p>
+      Kick: <span id="kickStatus">Checking...</span>
+      &nbsp; YouTube: <span id="youtubeStatus">Checking...</span>
+    </p>
+  </div>
 
-  <main>
-    <section class="stats">
-      <div class="stat">
-        <h3>YouTube Subscribers</h3>
-        <p id="subscribers">Loading...</p>
-      </div>
-      <div class="stat">
-        <h3>Kick Followers</h3>
+  <nav>
+    <a href="https://kick.com/nithyagaming" target="_blank">Kick channel</a>
+    <a href="https://youtube.com/@nithyagaming-yt5" target="_blank">YouTube channel</a>
+    <button id="hideLogo">Hide logo</button>
+  </nav>
+</header>
+
+<main>
+
+  <details class="settings" open>
+    <summary>⚙ Customize dashboard</summary>
+
+    <div class="settings-content">
+      <button id="showAll">Show all</button>
+      <button id="hideAll">Hide all</button>
+      <button id="resetDashboard">Reset to default</button>
+    </div>
+  </details>
+
+  <section class="panel" data-panel="general">
+    <h2>General statistics</h2>
+    <h3>Dashboard panels</h3>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <h2>Kick followers</h2>
         <p id="followers">Loading...</p>
-      </div>
-      <div class="stat">
-        <h3>YouTube Views</h3>
-        <p id="views">Loading...</p>
-      </div>
-      <div class="stat">
-        <h3>Live Viewers</h3>
-        <p id="viewers">Loading...</p>
-      </div>
-    </section>
+      </article>
 
-    <section class="chats">
-      <div class="chat">
-        <h2>YouTube Live Chat</h2>
-        <iframe
-          src="https://www.youtube.com/live_chat?v=YOUR_VIDEO_ID&embed_domain=nithyagaming-yt5.github.io"
-          title="YouTube Live Chat">
-        </iframe>
-      </div>
+      <article class="stat-card">
+        <h2>Total live viewers</h2>
+        <p id="totalViewers">Loading...</p>
+      </article>
 
-      <div class="chat">
-        <h2>Kick Live Chat</h2>
+      <article class="stat-card">
+        <h2>YouTube subscribers</h2>
+        <p id="subscribers">Loading...</p>
+      </article>
+    </div>
+
+    <div class="controls">
+      <label>Layout:</label>
+      <button data-layout="auto">Auto</button>
+      <button data-layout="side">Side by side</button>
+      <button data-layout="stacked">Stacked</button>
+    </div>
+
+    <div class="controls">
+      <label>Show:</label>
+      <button data-show="auto">Auto</button>
+      <button data-show="both">Both</button>
+      <button data-show="kick">Kick only</button>
+      <button data-show="youtube">YouTube only</button>
+    </div>
+
+    <div class="controls">
+      <label>YouTube numbers:</label>
+      <button data-numbers="combined">Combined</button>
+      <button data-numbers="separate">Separate</button>
+    </div>
+
+    <div class="stream-select">
+      <label for="liveStream">Live stream:</label>
+      <select id="liveStream">
+        <option value="">Looking for live streams...</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="streams" id="streams">
+
+    <div class="platform-panel" data-platform="kick">
+
+      <h2>Kick live viewers</h2>
+      <p id="kickViewers">Loading...</p>
+
+      <div class="chat-panel">
+        <h2>Kick live chat</h2>
+
+        <button class="reloadChat" data-chat="kick">Reload chat</button>
+        <a href="https://kick.com/nithyagaming" target="_blank">
+          Open on Kick
+        </a>
+
         <iframe
+          id="kickChat"
           src="https://kick.com/popout/nithyagaming/chat"
-          title="Kick Live Chat">
+          title="Kick live chat"
+          allowfullscreen>
         </iframe>
       </div>
-    </section>
-  </main>
 
-  <script src="app.js"></script>
+    </div>
+
+    <div class="platform-panel" data-platform="youtube">
+
+      <h2>YouTube live viewers</h2>
+      <p id="youtubeViewers">Loading...</p>
+
+      <h2>YouTube likes</h2>
+      <p id="youtubeLikes">Loading...</p>
+
+      <div class="chat-panel">
+        <h2>YouTube live chat</h2>
+
+        <button class="reloadChat" data-chat="youtube">Reload chat</button>
+        <a href="https://youtube.com/@nithyagaming-yt5" target="_blank">
+          Open on YouTube
+        </a>
+
+        <div id="youtubeChat">
+          Looking for your YouTube live streams...
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <button id="hideBar">Hide bar</button>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
