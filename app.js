@@ -1,26 +1,51 @@
-const input = document.getElementById("ytVideo");
-const button = document.getElementById("loadYoutube");
-const frame = document.getElementById("ytFrame");
-const placeholder = document.getElementById("ytPlaceholder");
 
-function extractVideoId(value) {
-  const v = value.trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
-  try {
-    const url = new URL(v);
-    if (url.hostname.includes("youtube.com") && url.pathname.startsWith("/live/")) return url.pathname.split("/")[2] || "";
-    if (url.hostname.includes("youtube.com")) return url.searchParams.get("v") || "";
-    if (url.hostname === "youtu.be") return url.pathname.slice(1);
-  } catch (_) {}
-  return "";
-}
-button.addEventListener("click", () => {
-  const id = extractVideoId(input.value);
-  if (!id) {
-    alert("Paste a valid YouTube live video ID or video URL.");
+// NITHYA GAMING DASHBOARD
+
+const YOUTUBE_API_KEY = "PASTE_YOUR_API_KEY_HERE";
+const YOUTUBE_HANDLE = "nithyagaming-yt5";
+
+async function updateYouTubeStats() {
+  const subscribers = document.getElementById("subscribers");
+  const views = document.getElementById("views");
+
+  if (YOUTUBE_API_KEY === "PASTE_YOUR_API_KEY_HERE") {
+    subscribers.textContent = "API key needed";
+    views.textContent = "API key needed";
     return;
   }
-  frame.src = `https://www.youtube.com/live_chat?v=${encodeURIComponent(id)}&embed_domain=${location.hostname}`;
-  frame.hidden = false;
-  placeholder.hidden = true;
-});
+
+  try {
+    const url =
+      `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${YOUTUBE_HANDLE}&key=${YOUTUBE_API_KEY}`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok || !data.items?.length) {
+      throw new Error("Could not load channel statistics");
+    }
+
+    const stats = data.items[0].statistics;
+
+    subscribers.textContent =
+      Number(stats.subscriberCount).toLocaleString();
+
+    views.textContent =
+      Number(stats.viewCount).toLocaleString();
+
+  } catch (error) {
+    subscribers.textContent = "Unavailable";
+    views.textContent = "Unavailable";
+    console.error(error);
+  }
+}
+
+updateYouTubeStats();
+setInterval(updateYouTubeStats, 60000);
+
+// Kick statistics will be connected separately.
+document.getElementById("followers").textContent =
+  "Connection needed";
+
+document.getElementById("viewers").textContent =
+  "Connection needed";
