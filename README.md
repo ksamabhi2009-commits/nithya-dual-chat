@@ -1,4 +1,4 @@
-# Nithya Gaming
+# Madhu Pennem Gaming
 
 Welcome to Madhu pennem gaming Dual Live Chat Dashboard!
 
