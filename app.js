@@ -1,51 +1,99 @@
 
 // NITHYA GAMING DASHBOARD
 
-const YOUTUBE_API_KEY = "PASTE_YOUR_API_KEY_HERE";
-const YOUTUBE_HANDLE = "nithyagaming-yt5";
+const $ = (id) => document.getElementById(id);
 
-async function updateYouTubeStats() {
-  const subscribers = document.getElementById("subscribers");
-  const views = document.getElementById("views");
+const streams = $("streams");
 
-  if (YOUTUBE_API_KEY === "PASTE_YOUR_API_KEY_HERE") {
-    subscribers.textContent = "API key needed";
-    views.textContent = "API key needed";
-    return;
-  }
+// Layout controls
+document.querySelectorAll("[data-layout]").forEach(button => {
+  button.addEventListener("click", () => {
+    streams.classList.remove("stacked");
 
-  try {
-    const url =
-      `https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=${YOUTUBE_HANDLE}&key=${YOUTUBE_API_KEY}`;
+    if (button.dataset.layout === "stacked") {
+      streams.classList.add("stacked");
+    }
+  });
+});
 
-    const response = await fetch(url);
-    const data = await response.json();
+// Platform visibility
+document.querySelectorAll("[data-show]").forEach(button => {
+  button.addEventListener("click", () => {
+    streams.classList.remove("kick-only", "youtube-only");
 
-    if (!response.ok || !data.items?.length) {
-      throw new Error("Could not load channel statistics");
+    if (button.dataset.show === "kick") {
+      streams.classList.add("kick-only");
     }
 
-    const stats = data.items[0].statistics;
+    if (button.dataset.show === "youtube") {
+      streams.classList.add("youtube-only");
+    }
+  });
+});
 
-    subscribers.textContent =
-      Number(stats.subscriberCount).toLocaleString();
+// Hide logo
+$("hideLogo").addEventListener("click", () => {
+  document.body.classList.toggle("hide-logo");
+});
 
-    views.textContent =
-      Number(stats.viewCount).toLocaleString();
+// Hide top bar
+$("hideBar").addEventListener("click", () => {
+  document.body.classList.toggle("hide-bar");
+});
 
-  } catch (error) {
-    subscribers.textContent = "Unavailable";
-    views.textContent = "Unavailable";
-    console.error(error);
-  }
-}
+// Show all panels
+$("showAll").addEventListener("click", () => {
+  document.querySelectorAll(".panel, .platform-panel")
+    .forEach(panel => panel.classList.remove("hidden-panel"));
+});
 
-updateYouTubeStats();
-setInterval(updateYouTubeStats, 60000);
+// Hide all panels
+$("hideAll").addEventListener("click", () => {
+  document.querySelectorAll(".panel, .platform-panel")
+    .forEach(panel => panel.classList.add("hidden-panel"));
+});
 
-// Kick statistics will be connected separately.
-document.getElementById("followers").textContent =
-  "Connection needed";
+// Reset dashboard
+$("resetDashboard").addEventListener("click", () => {
+  document.body.classList.remove("hide-logo", "hide-bar");
 
-document.getElementById("viewers").textContent =
-  "Connection needed";
+  streams.classList.remove(
+    "stacked",
+    "kick-only",
+    "youtube-only"
+  );
+
+  document.querySelectorAll(".panel, .platform-panel")
+    .forEach(panel => panel.classList.remove("hidden-panel"));
+});
+
+// Reload chats
+document.querySelectorAll(".reloadChat").forEach(button => {
+  button.addEventListener("click", () => {
+    const type = button.dataset.chat;
+
+    if (type === "kick") {
+      const frame = $("kickChat");
+      frame.src = frame.src;
+    }
+
+    if (type === "youtube") {
+      $("youtubeChat").textContent =
+        "Select a live stream to load YouTube chat.";
+    }
+  });
+});
+
+// Initial status
+$("kickStatus").textContent = "Connection pending";
+$("youtubeStatus").textContent = "API setup needed";
+
+$("followers").textContent = "Not connected";
+$("totalViewers").textContent = "Not connected";
+$("subscribers").textContent = "Not connected";
+
+$("kickViewers").textContent = "Not connected";
+$("youtubeViewers").textContent = "Not connected";
+$("youtubeLikes").textContent = "Not connected";
+
+console.log("Nithya Gaming dashboard loaded!");
