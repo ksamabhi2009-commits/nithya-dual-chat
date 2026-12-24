@@ -4,23 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NITHYA GAMING | Live Dashboard</title>
+  <title>Madhu Pennem Gaming - Dual Chat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div>
-    <h1>NITHYA GAMING</h1>
+    <h1>MADHU PENNEM GAMING</h1>
     <p>
-      Kick: <span id="kickStatus">Checking...</span>
-      &nbsp; YouTube: <span id="youtubeStatus">Checking...</span>
+      Kick: <span id="kickStatus">Connected to channel page</span>
+      | YouTube: <span id="youtubeStatus">Channel selected</span>
     </p>
   </div>
 
   <nav>
-    <a href="https://kick.com/nithyagaming" target="_blank">Kick channel</a>
-    <a href="https://youtube.com/@nithyagaming-yt5" target="_blank">YouTube channel</a>
+    <a href="https://kick.com/madhupennemgaming" target="_blank">
+      Kick Channel
+    </a>
+    <a href="https://youtube.com/@madhupennemgaming" target="_blank">
+      YouTube Channel
+    </a>
     <button id="hideLogo">Hide logo</button>
   </nav>
 </header>
@@ -28,34 +32,34 @@
 <main>
 
   <details class="settings" open>
-    <summary>⚙ Customize dashboard</summary>
-
+    <summary>⚙ Customize Dashboard</summary>
     <div class="settings-content">
       <button id="showAll">Show all</button>
       <button id="hideAll">Hide all</button>
-      <button id="resetDashboard">Reset to default</button>
+      <button id="resetDashboard">Reset dashboard</button>
     </div>
   </details>
 
   <section class="panel" data-panel="general">
-    <h2>General statistics</h2>
-    <h3>Dashboard panels</h3>
+    <h2>General Statistics</h2>
 
     <div class="stats-grid">
+
       <article class="stat-card">
-        <h2>Kick followers</h2>
-        <p id="followers">Loading...</p>
+        <h2>Kick Followers</h2>
+        <p id="followers">Awaiting connection</p>
       </article>
 
       <article class="stat-card">
-        <h2>Total live viewers</h2>
-        <p id="totalViewers">Loading...</p>
+        <h2>Total Live Viewers</h2>
+        <p id="totalViewers">Awaiting connection</p>
       </article>
 
       <article class="stat-card">
-        <h2>YouTube subscribers</h2>
-        <p id="subscribers">Loading...</p>
+        <h2>YouTube Subscribers</h2>
+        <p id="subscribers">Awaiting connection</p>
       </article>
+
     </div>
 
     <div class="controls">
@@ -66,71 +70,82 @@
     </div>
 
     <div class="controls">
-      <label>Show:</label>
-      <button data-show="auto">Auto</button>
+      <label>Platforms:</label>
       <button data-show="both">Both</button>
       <button data-show="kick">Kick only</button>
       <button data-show="youtube">YouTube only</button>
-    </div>
-
-    <div class="controls">
-      <label>YouTube numbers:</label>
-      <button data-numbers="combined">Combined</button>
-      <button data-numbers="separate">Separate</button>
-    </div>
-
-    <div class="stream-select">
-      <label for="liveStream">Live stream:</label>
-      <select id="liveStream">
-        <option value="">Looking for live streams...</option>
-      </select>
     </div>
   </section>
 
   <section class="streams" id="streams">
 
+    <!-- KICK SECTION -->
+
     <div class="platform-panel" data-platform="kick">
 
-      <h2>Kick live viewers</h2>
-      <p id="kickViewers">Loading...</p>
+      <h2>Kick Live Viewers</h2>
+      <p id="kickViewers">Awaiting connection</p>
 
       <div class="chat-panel">
-        <h2>Kick live chat</h2>
+        <h2>Kick Live Chat</h2>
 
-        <button class="reloadChat" data-chat="kick">Reload chat</button>
-        <a href="https://kick.com/nithyagaming" target="_blank">
-          Open on Kick
+        <button class="reloadChat" data-chat="kick">
+          Reload Chat
+        </button>
+
+        <a href="https://kick.com/madhupennemgaming"
+           target="_blank">
+          Open Kick
         </a>
 
         <iframe
           id="kickChat"
-          src="https://kick.com/popout/nithyagaming/chat"
-          title="Kick live chat"
+          src="https://kick.com/popout/madhupennemgaming/chat"
+          title="Madhu Pennem Kick Chat"
           allowfullscreen>
         </iframe>
       </div>
 
     </div>
 
+    <!-- YOUTUBE SECTION -->
+
     <div class="platform-panel" data-platform="youtube">
 
-      <h2>YouTube live viewers</h2>
-      <p id="youtubeViewers">Loading...</p>
+      <h2>YouTube Live Viewers</h2>
+      <p id="youtubeViewers">Awaiting connection</p>
 
-      <h2>YouTube likes</h2>
-      <p id="youtubeLikes">Loading...</p>
+      <h2>YouTube Likes</h2>
+      <p id="youtubeLikes">Awaiting connection</p>
 
       <div class="chat-panel">
-        <h2>YouTube live chat</h2>
 
-        <button class="reloadChat" data-chat="youtube">Reload chat</button>
-        <a href="https://youtube.com/@nithyagaming-yt5" target="_blank">
-          Open on YouTube
+        <h2>YouTube Live Chat</h2>
+
+        <a href="https://youtube.com/@madhupennemgaming"
+           target="_blank">
+          Open YouTube
         </a>
 
+        <p>Enter your active YouTube live video ID:</p>
+
+        <input
+          id="youtubeVideoId"
+          type="text"
+          placeholder="Paste YouTube live video ID">
+
+        <button id="loadYoutubeChat">
+          Load YouTube Chat
+        </button>
+
+        <button class="reloadChat" data-chat="youtube">
+          Reload Chat
+        </button>
+
         <div id="youtubeChat">
-          Looking for your YouTube live streams...
+          YouTube live chat will appear here after you enter a live video ID.
         </div>
+
       </div>
 
     </div>
@@ -140,9 +155,11 @@
 </main>
 
 <footer>
-  <button id="hideBar">Hide bar</button>
+  <button id="hideBar">Hide top bar</button>
 </footer>
 
 <script src="app.js"></script>
+
 </body>
 </html>
+
