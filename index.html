@@ -1,165 +1,171 @@
 
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Madhu Pennem Gaming - Dual Chat</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADHU PENNEM GAMING | Dashboard</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div>
     <h1>MADHU PENNEM GAMING</h1>
-    <p>
-      Kick: <span id="kickStatus">Connected to channel page</span>
-      | YouTube: <span id="youtubeStatus">Channel selected</span>
-    </p>
+    <p>DUAL STREAM CONTROL CENTER</p>
   </div>
-
-  <nav>
-    <a href="https://kick.com/madhupennemgaming" target="_blank">
-      Kick Channel
-    </a>
-    <a href="https://youtube.com/@madhupennemgaming" target="_blank">
-      YouTube Channel
-    </a>
-    <button id="hideLogo">Hide logo</button>
-  </nav>
+  <div class="connection">
+    <span class="dot"></span> KICK
+    <span class="dot red"></span> YOUTUBE
+  </div>
 </header>
 
-<main>
+<main class="container">
 
-  <details class="settings" open>
-    <summary>⚙ Customize Dashboard</summary>
-    <div class="settings-content">
-      <button id="showAll">Show all</button>
-      <button id="hideAll">Hide all</button>
-      <button id="resetDashboard">Reset dashboard</button>
+  <section class="toolbar">
+    <button id="showAll">Show All</button>
+    <button id="hideAll">Hide All</button>
+    <button id="reset">Reset</button>
+  </section>
+
+  <section class="panel" id="generalPanel">
+    <div class="section-title">
+      <h2>GENERAL STATISTICS</h2>
+      <span class="tag">OVERVIEW</span>
     </div>
-  </details>
-
-  <section class="panel" data-panel="general">
-    <h2>General Statistics</h2>
 
     <div class="stats-grid">
-
-      <article class="stat-card">
-        <h2>Kick Followers</h2>
-        <p id="followers">Awaiting connection</p>
-      </article>
-
-      <article class="stat-card">
-        <h2>Total Live Viewers</h2>
-        <p id="totalViewers">Awaiting connection</p>
-      </article>
-
-      <article class="stat-card">
-        <h2>YouTube Subscribers</h2>
-        <p id="subscribers">Awaiting connection</p>
-      </article>
-
-    </div>
-
-    <div class="controls">
-      <label>Layout:</label>
-      <button data-layout="auto">Auto</button>
-      <button data-layout="side">Side by side</button>
-      <button data-layout="stacked">Stacked</button>
-    </div>
-
-    <div class="controls">
-      <label>Platforms:</label>
-      <button data-show="both">Both</button>
-      <button data-show="kick">Kick only</button>
-      <button data-show="youtube">YouTube only</button>
+      <div class="stat-card">
+        <span>KICK FOLLOWERS</span>
+        <strong id="kickFollowers">—</strong>
+        <small>Waiting for API connection</small>
+      </div>
+      <div class="stat-card">
+        <span>KICK LIVE VIEWERS</span>
+        <strong id="kickViewers">—</strong>
+        <small>Live status unavailable</small>
+      </div>
+      <div class="stat-card">
+        <span>YOUTUBE SUBSCRIBERS</span>
+        <strong id="youtubeSubs">—</strong>
+        <small>Waiting for API connection</small>
+      </div>
+      <div class="stat-card">
+        <span>YOUTUBE LIKES</span>
+        <strong id="youtubeLikes">—</strong>
+        <small>Choose a live video below</small>
+      </div>
     </div>
   </section>
 
-  <section class="streams" id="streams">
+  <section class="panel" id="settingsPanel">
+    <div class="section-title">
+      <h2>DASHBOARD CUSTOMIZATION</h2>
+      <span class="tag">SETTINGS</span>
+    </div>
 
-    <!-- KICK SECTION -->
+    <div class="settings-grid">
+      <div>
+        <label for="layout">Dashboard Layout</label>
+        <select id="layout">
+          <option value="auto">Auto</option>
+          <option value="side">Side by Side</option>
+          <option value="stack">Stacked</option>
+        </select>
+      </div>
 
-    <div class="platform-panel" data-platform="kick">
+      <div>
+        <label for="display">Chat Display</label>
+        <select id="display">
+          <option value="both">Show Both</option>
+          <option value="kick">Kick Only</option>
+          <option value="youtube">YouTube Only</option>
+        </select>
+      </div>
 
-      <h2>Kick Live Viewers</h2>
-      <p id="kickViewers">Awaiting connection</p>
+      <div>
+        <label for="videoId">YouTube Live Video ID</label>
+        <input id="videoId" placeholder="Paste live video ID">
+      </div>
+      <button id="loadVideo">Load Live Chat</button>
+    </div>
 
-      <div class="chat-panel">
-        <h2>Kick Live Chat</h2>
+    <p class="hint">
+      Paste the video ID from your YouTube livestream URL.
+    </p>
+  </section>
 
-        <button class="reloadChat" data-chat="kick">
-          Reload Chat
-        </button>
+  <section class="panel" id="kickPanel">
+    <div class="section-title">
+      <h2>KICK DASHBOARD</h2>
+      <span class="tag kick-tag">KICK</span>
+    </div>
 
+    <div class="stats-grid two">
+      <div class="stat-card">
+        <span>CHANNEL</span>
+        <strong>CONNECTED LINK</strong>
         <a href="https://kick.com/madhupennemgaming"
-           target="_blank">
-          Open Kick
-        </a>
-
-        <iframe
-          id="kickChat"
-          src="https://kick.com/popout/madhupennemgaming/chat"
-          title="Madhu Pennem Kick Chat"
-          allowfullscreen>
-        </iframe>
+           target="_blank">Open Kick Channel ↗</a>
       </div>
-
+      <div class="stat-card">
+        <span>LIVE VIEWERS</span>
+        <strong>—</strong>
+        <small>Requires live data connection</small>
+      </div>
     </div>
 
-    <!-- YOUTUBE SECTION -->
+    <div class="chat-heading">KICK LIVE CHAT</div>
+    <iframe
+      class="chat-frame"
+      src="https://kick.com/popout/madhupennemgaming/chat"
+      title="Kick Live Chat"
+      loading="lazy">
+    </iframe>
+  </section>
 
-    <div class="platform-panel" data-platform="youtube">
+  <section class="panel" id="youtubePanel">
+    <div class="section-title">
+      <h2>YOUTUBE DASHBOARD</h2>
+      <span class="tag youtube-tag">YOUTUBE</span>
+    </div>
 
-      <h2>YouTube Live Viewers</h2>
-      <p id="youtubeViewers">Awaiting connection</p>
-
-      <h2>YouTube Likes</h2>
-      <p id="youtubeLikes">Awaiting connection</p>
-
-      <div class="chat-panel">
-
-        <h2>YouTube Live Chat</h2>
-
+    <div class="stats-grid two">
+      <div class="stat-card">
+        <span>CHANNEL</span>
+        <strong>CONNECTED LINK</strong>
         <a href="https://youtube.com/@madhupennemgaming"
-           target="_blank">
-          Open YouTube
-        </a>
-
-        <p>Enter your active YouTube live video ID:</p>
-
-        <input
-          id="youtubeVideoId"
-          type="text"
-          placeholder="Paste YouTube live video ID">
-
-        <button id="loadYoutubeChat">
-          Load YouTube Chat
-        </button>
-
-        <button class="reloadChat" data-chat="youtube">
-          Reload Chat
-        </button>
-
-        <div id="youtubeChat">
-          YouTube live chat will appear here after you enter a live video ID.
-        </div>
-
+           target="_blank">Open YouTube Channel ↗</a>
       </div>
-
+      <div class="stat-card">
+        <span>LIVE VIEWERS</span>
+        <strong>—</strong>
+        <small>Requires live data connection</small>
+      </div>
     </div>
 
+    <div class="chat-heading">YOUTUBE LIVE CHAT</div>
+
+    <div id="youtubePlaceholder" class="placeholder">
+      <p>Choose your YouTube livestream to display its chat.</p>
+    </div>
+
+    <iframe
+      id="youtubeChat"
+      class="chat-frame"
+      title="YouTube Live Chat"
+      allow="autoplay"
+      hidden>
+    </iframe>
   </section>
 
 </main>
 
 <footer>
-  <button id="hideBar">Hide top bar</button>
+  MADHU PENNEM GAMING · STREAM CONTROL CENTER
 </footer>
 
 <script src="app.js"></script>
-
 </body>
 </html>
-
