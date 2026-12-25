@@ -319,3 +319,21 @@ footer {
     height: 400px;
   }
 }
+
+.stream-status {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.kick-badge,
+.youtube-badge {
+  background: #252a36;
+  color: #ff5555;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
