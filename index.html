@@ -5,386 +5,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madhu Pennem Gaming Dashboard</title>
- 
-<div class="stream-status">
-  <span class="kick-badge">
-    <span id="kickStatus">KICK OFFLINE</span>
-  </span>
-
-  <span class="youtube-badge">
-    <span id="youtubeStatus">YOUTUBE OFFLINE</span>
-  </span>
-</div>
- 
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#08090c;color:#eee;font-family:Arial,sans-serif}
-button{background:#08090c;color:white;border:1px solid #444;padding:9px 12px;border-radius:8px;cursor:pointer}
-button.active{background:#ff891c;color:#111;border-color:#ff891c}
-button:focus-visible{outline:2px solid #ff891c}
-a{color:#e9c36d}
-header{padding:14px;border-bottom:2px solid #ff891c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#12151d}
-.brand{font-size:22px;font-weight:bold;color:#ff9b27}
-.sub{font-size:10px;letter-spacing:3px;color:#999;margin-top:5px}
-.header-right,.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.status{font-size:12px}
-.green{color:#56e83c}.red{color:#ef606b}.orange{color:#ff941f}.yellow{color:#ffd34d}
-.live{border-radius:20px;padding:5px 9px;font-size:11px;background:#222}
-.section{margin:12px;background:#131720;border:1px solid #292e3a;border-radius:10px;overflow:hidden}
-.section-title{padding:13px;border-bottom:1px solid #303541;font-size:13px;font-weight:bold}
-.topstats{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{text-align:center;padding:15px 5px;border-right:1px solid #343943}
-.number{font-size:30px;font-weight:bold}
-.caption{font-size:12px;color:#aaa;margin-top:5px}
-.toolbar{padding:12px;margin:12px;background:#131720;border:1px solid #292e3a;border-radius:10px}
-.toolbar span{font-size:12px;color:#bbb}
-.stream-info{padding:10px 14px;color:#aaa;font-size:12px}
-.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px}
-.dashboard.stacked{grid-template-columns:1fr}
-.panel{background:#131720;border:1px solid #292e3a;border-radius:10px;overflow:hidden;min-width:0}
-.panel-title{padding:13px;border-bottom:1px solid #303541;font-size:13px;font-weight:bold}
-.panel-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
-.statbox{background:#202430;border:1px solid #303541;border-radius:8px;padding:12px;min-width:0}
-.statbox .number{font-size:25px}
-.chat-title{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:10px;border-bottom:1px solid #303541;flex-wrap:wrap}
-.chat-title strong{font-size:13px}
-.chat-title button,.chat-title a{font-size:11px}
-iframe{display:block;width:100%;height:520px;border:0;background:#08090c}
-.yt-placeholder{height:520px;display:flex;align-items:center;justify-content:center;text-align:center;color:#999;padding:20px;font-size:13px}
-.yt-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
-.yt-number-grid .statbox{text-align:center}
-.hidden{display:none!important}
-.settings{padding:14px;background:#202430}
-.settings label{display:block;margin:12px 0;font-size:13px}
-.settings input{accent-color:#ff891c}
-footer{text-align:center;color:#777;font-size:11px;padding:18px}
-@media(max-width:650px){
-header{padding:10px}
-.brand{font-size:18px}
-.number{font-size:23px}
-.caption{font-size:10px}
-.toolbar{gap:5px}
-.toolbar button{padding:8px;font-size:10px}
-.toolbar span{font-size:10px}
-.dashboard{grid-template-columns:1fr}
-.dashboard.side{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dashboard.side iframe,.dashboard.side .yt-placeholder{height:500px}
-.dashboard.stacked{grid-template-columns:1fr}
-.panel-stats{grid-template-columns:1fr 1fr}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
- <div id="logo">
-  <div class="brand">MADHU PENNEM GAMING</div>
-  <div class="sub">DUAL STREAM CONTROL CENTER</div>
- </div>
- <div class="header-right">
-  <span class="live green">● KICK</span>
-  <span class="live red">● YOUTUBE</span>
-  <a href="https://kick.com/madhupennemgaming" target="_blank">Kick channel</a>
-  <a href="https://youtube.com/@madhupennemgaming" target="_blank">YouTube channel</a>
-  <button id="logoBtn">Hide logo</button>
- </div>
+<header class="topbar">
+  <div class="logo">MADHU <span>GAMING</span></div>
+  <div id="overallStatus">CHECKING...</div>
 </header>
 
-<section class="section" id="general">
- <div class="section-title">GENERAL STATISTICS</div>
- <div class="topstats">
-  <div class="stat">
-   <div class="number green" id="topFollowers">—</div>
-   <div class="caption">Kick followers</div>
+<main class="container">
+
+<section class="profile">
+
+  <h1>MADHU PENNEM GAMING</h1>
+
+  <div class="stream-status">
+    <span id="kickStatus" class="kick-status">KICK : OFFLINE</span>
+    <span id="youtubeStatus" class="youtube-status">YOUTUBE : OFFLINE</span>
   </div>
-  <div class="stat">
-   <div class="number orange" id="topViewers">—</div>
-   <div class="caption">Total live viewers</div>
+
+  <p>LIVE STREAMING DASHBOARD</p>
+
+  <div class="links">
+    <a href="https://kick.com/madhupennemgaming" target="_blank">KICK CHANNEL</a>
+    <a href="https://youtube.com/@madhupennemgaming" target="_blank">YOUTUBE CHANNEL</a>
   </div>
-  <div class="stat">
-   <div class="number red" id="topSubs">—</div>
-   <div class="caption">YouTube subscribers</div>
-  </div>
- </div>
+
 </section>
 
-<div class="toolbar" id="controls">
- <span>Layout:</span>
- <button data-layout="auto" class="active">Auto</button>
- <button data-layout="side">Side by side</button>
- <button data-layout="stack">Stacked</button>
- <span>Show:</span>
- <button data-show="auto" class="active">Auto</button>
- <button data-show="both">Both</button>
- <button data-show="kick">Kick only</button>
- <button data-show="youtube">YouTube only</button>
- <span>YouTube numbers:</span>
- <button data-numbers="combined">Combined</button>
- <button data-numbers="separate" class="active">Separate</button>
- <button id="customize">⚙ Customize dashboard</button>
-</div>
-
-<div class="section hidden" id="settings">
- <div class="section-title">DASHBOARD CUSTOMIZATION</div>
- <div class="settings">
-  <label><input type="checkbox" data-target="general" checked> General statistics</label>
-  <label><input type="checkbox" data-target="kickStats" checked> Kick statistics</label>
-  <label><input type="checkbox" data-target="youtubeStats" checked> YouTube statistics</label>
-  <label><input type="checkbox" data-target="kickChatSection" checked> Kick live chat</label>
-  <label><input type="checkbox" data-target="youtubeChatSection" checked> YouTube live chat</label>
-  <button id="resetSettings">Reset settings</button>
- </div>
-</div>
-
-<div class="stream-info" id="streamInfo">
-Live stream: Waiting for YouTube API connection.
-</div>
-
-<main class="dashboard" id="dashboard">
-
- <section class="panel" id="kickPanel">
-  <div class="panel-title">
-   KICK DASHBOARD <span class="green">● KICK</span>
+<section class="stats">
+  <div class="stat">
+    <small>KICK VIEWERS</small>
+    <h2 id="viewers">--</h2>
   </div>
 
-  <div class="panel-stats" id="kickStats">
-   <div class="statbox">
-    <div class="caption">KICK FOLLOWERS</div>
-    <div class="number orange" id="kickFollowers">—</div>
-    <div class="caption">Waiting for API connection</div>
-   </div>
-   <div class="statbox">
-    <div class="caption">KICK LIVE VIEWERS</div>
-    <div class="number green" id="kickViewers">—</div>
-    <div class="caption">Waiting for live data</div>
-   </div>
+  <div class="stat">
+    <small>YOUTUBE SUBSCRIBERS</small>
+    <h2 id="subscribers">--</h2>
   </div>
+</section>
 
-  <div id="kickChatSection">
-   <div class="chat-title">
-    <strong class="green">KICK LIVE CHAT</strong>
-    <div>
-     <button id="reloadKick">Reload chat</button>
-     <a href="https://kick.com/madhupennemgaming" target="_blank">Open Kick</a>
+<section class="chat-section">
+  <h2>LIVE CHATS</h2>
+
+  <div class="chat-grid">
+
+    <div class="chat-card">
+      <h3 class="kick-heading">KICK LIVE CHAT</h3>
+      <iframe src="https://kick.com/madhupennemgaming/chatroom"
+        title="Kick Chat"></iframe>
     </div>
-   </div>
-   <iframe id="kickChat"
-    src="https://kick.com/popout/madhupennemgaming/chat"
-    title="Kick live chat"></iframe>
-  </div>
- </section>
 
- <section class="panel" id="youtubePanel">
-  <div class="panel-title">
-   YOUTUBE DASHBOARD <span class="red">● YOUTUBE</span>
-  </div>
+    <div class="chat-card">
+      <h3 class="youtube-heading">YOUTUBE LIVE CHAT</h3>
+      <div id="youtubePlaceholder">
+        YouTube chat appears when a live stream is available.
+      </div>
+      <iframe id="youtubeChat" title="YouTube Chat"></iframe>
+    </div>
 
-  <div class="panel-stats" id="youtubeStats">
-   <div class="statbox">
-    <div class="caption">YOUTUBE SUBSCRIBERS</div>
-    <div class="number red" id="ytSubs">—</div>
-    <div class="caption">Waiting for API connection</div>
-   </div>
-   <div class="statbox">
-    <div class="caption">YOUTUBE LIVE VIEWERS</div>
-    <div class="number orange" id="ytViewers">—</div>
-    <div class="caption">Waiting for live data</div>
-   </div>
   </div>
+</section>
 
-  <div id="youtubeNumbers">
-   <div class="yt-number-grid" id="separateNumbers">
-    <div class="statbox">
-     <div class="caption">LIVE STREAM VIEWERS</div>
-     <div class="number red" id="ytViewersOne">—</div>
-    </div>
-    <div class="statbox">
-     <div class="caption">LIVE STREAM LIKES</div>
-     <div class="number yellow" id="ytLikesOne">—</div>
-    </div>
-   </div>
-   <div class="yt-number-grid hidden" id="combinedNumbers">
-    <div class="statbox">
-     <div class="caption">COMBINED VIEWERS</div>
-     <div class="number red" id="ytCombinedViewers">—</div>
-    </div>
-    <div class="statbox">
-     <div class="caption">COMBINED LIKES</div>
-     <div class="number yellow" id="ytCombinedLikes">—</div>
-    </div>
-   </div>
-  </div>
-
-  <div id="youtubeChatSection">
-   <div class="chat-title">
-    <strong class="red">YOUTUBE LIVE CHAT</strong>
-    <div>
-     <button id="reloadYT">Reload chat</button>
-     <a href="https://youtube.com/@madhupennemgaming" target="_blank">Open YouTube</a>
-    </div>
-   </div>
-   <div class="yt-placeholder" id="ytPlaceholder">
-    YouTube live chat will load automatically after the API connection detects an active livestream.
-   </div>
-   <iframe id="ytChat" class="hidden" title="YouTube live chat"></iframe>
-  </div>
- </section>
+<footer>
+  MADHU GAMING DASHBOARD
+  <p id="lastUpdated">Waiting for update...</p>
+</footer>
 
 </main>
 
-<div class="stream-info" id="message">
-Dashboard ready. API connection pending.
-</div>
-
-<footer>MADHU PENNEM GAMING · DUAL STREAM CONTROL CENTER</footer>
-
-<script>
-const $ = id => document.getElementById(id);
-
-let layout = "auto";
-let show = "auto";
-let numbers = "separate";
-let youtubeVideoId = "";
-
-function selectButton(attribute, value) {
- document.querySelectorAll("[" + attribute + "]").forEach(button => {
-  button.classList.toggle("active", button.getAttribute(attribute) === value);
- });
-}
-
-function updateLayout() {
- const dashboard = $("dashboard");
- dashboard.classList.remove("stacked", "side");
-
- if (layout === "stack") {
-  dashboard.classList.add("stacked");
- } else if (layout === "side") {
-  dashboard.classList.add("side");
- }
-}
-
-function updateShow() {
- $("kickPanel").classList.toggle("hidden", show === "youtube");
- $("youtubePanel").classList.toggle("hidden", show === "kick");
-}
-
-function updateNumbers() {
- $("separateNumbers").classList.toggle("hidden", numbers === "combined");
- $("combinedNumbers").classList.toggle("hidden", numbers !== "combined");
-}
-
-document.querySelectorAll("[data-layout]").forEach(button => {
- button.addEventListener("click", () => {
-  layout = button.dataset.layout;
-  selectButton("data-layout", layout);
-  updateLayout();
- });
-});
-
-document.querySelectorAll("[data-show]").forEach(button => {
- button.addEventListener("click", () => {
-  show = button.dataset.show;
-  selectButton("data-show", show);
-  updateShow();
- });
-});
-
-document.querySelectorAll("[data-numbers]").forEach(button => {
- button.addEventListener("click", () => {
-  numbers = button.dataset.numbers;
-  selectButton("data-numbers", numbers);
-  updateNumbers();
- });
-});
-
-$("logoBtn").addEventListener("click", () => {
- $("logo").classList.toggle("hidden");
- $("logoBtn").textContent =
-  $("logo").classList.contains("hidden") ? "Show logo" : "Hide logo";
-});
-
-$("customize").addEventListener("click", () => {
- $("settings").classList.toggle("hidden");
-});
-
-document.querySelectorAll("[data-target]").forEach(check => {
- check.addEventListener("change", () => {
-  $(check.dataset.target).classList.toggle("hidden", !check.checked);
- });
-});
-
-$("resetSettings").addEventListener("click", () => {
- document.querySelectorAll("[data-target]").forEach(check => {
-  check.checked = true;
-  $(check.dataset.target).classList.remove("hidden");
- });
- $("settings").classList.add("hidden");
-});
-
-$("reloadKick").addEventListener("click", () => {
- const frame = $("kickChat");
- const original = frame.src;
- frame.src = "about:blank";
- setTimeout(() => { frame.src = original; }, 300);
- $("message").textContent = "Kick chat reload requested.";
-});
-
-$("reloadYT").addEventListener("click", () => {
- if (youtubeVideoId) {
-  loadYouTubeChat(youtubeVideoId);
- } else {
-  $("message").textContent = "No YouTube live video has been detected yet. API connection is required.";
- }
-});
-
-function loadYouTubeChat(videoId) {
- youtubeVideoId = videoId;
- $("ytChat").src =
-  "https://www.youtube.com/live_chat?v=" +
-  encodeURIComponent(videoId) +
-  "&embed_domain=" + encodeURIComponent(location.hostname);
- $("ytChat").classList.remove("hidden");
- $("ytPlaceholder").classList.add("hidden");
-}
-
-function setDashboardData(data) {
- const kick = data.kick || {};
- const yt = data.youtube || {};
-
- $("kickFollowers").textContent = fmt(kick.followers);
- $("kickViewers").textContent = fmt(kick.viewers);
- $("ytSubs").textContent = fmt(yt.subscribers);
- $("ytViewers").textContent = fmt(yt.totalViewers);
-
- $("topFollowers").textContent = fmt(kick.followers);
- $("topSubs").textContent = fmt(yt.subscribers);
- $("topViewers").textContent =
-  fmt(Number(kick.viewers || 0) + Number(yt.totalViewers || 0));
-
- const streams = yt.streams || [];
- const first = streams[0] || {};
- const totalViewers = streams.reduce((sum, item) => sum + Number(item.viewers || 0), 0);
- const totalLikes = streams.reduce((sum, item) => sum + Number(item.likes || 0), 0);
-
- $("ytViewersOne").textContent = fmt(first.viewers);
- $("ytLikesOne").textContent = fmt(first.likes);
- $("ytCombinedViewers").textContent = fmt(totalViewers);
- $("ytCombinedLikes").textContent = fmt(totalLikes);
-
- if (first.videoId) loadYouTubeChat(first.videoId);
-}
-
-function fmt(value) {
- if (value === null || value === undefined || value === "") return "—";
- return Number(value).toLocaleString("en-US");
-}
-
-updateLayout();
-updateShow();
-updateNumbers();
-</script>
-
+<script src="app.js"></script>
 </body>
 </html>
