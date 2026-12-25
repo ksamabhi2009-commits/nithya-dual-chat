@@ -2,79 +2,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madhu Pennem Gaming Dashboard</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADHU PENNEM GAMING | Dual Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="logo">MADHU <span>GAMING</span></div>
-  <div id="overallStatus">CHECKING...</div>
+  <div class="brand">
+    <div class="logo">MPG</div>
+    <div>
+      <h1>MADHU PENNEM GAMING</h1>
+      <p>ULTIMATE STREAMING DASHBOARD</p>
+    </div>
+  </div>
+  <div class="top-live">● STREAM DASHBOARD</div>
 </header>
 
 <main class="container">
 
-<section class="profile">
-
-  <h1>MADHU PENNEM GAMING</h1>
-
-  <div class="stream-status">
-    <span id="kickStatus" class="kick-status">KICK : OFFLINE</span>
-    <span id="youtubeStatus" class="youtube-status">YOUTUBE : OFFLINE</span>
-  </div>
-
-  <p>LIVE STREAMING DASHBOARD</p>
-
-  <div class="links">
-    <a href="https://kick.com/madhupennemgaming" target="_blank">KICK CHANNEL</a>
-    <a href="https://youtube.com/@madhupennemgaming" target="_blank">YOUTUBE CHANNEL</a>
-  </div>
-
-</section>
-
-<section class="stats">
-  <div class="stat">
-    <small>KICK VIEWERS</small>
-    <h2 id="viewers">--</h2>
-  </div>
-
-  <div class="stat">
-    <small>YOUTUBE SUBSCRIBERS</small>
-    <h2 id="subscribers">--</h2>
-  </div>
-</section>
-
-<section class="chat-section">
-  <h2>LIVE CHATS</h2>
-
-  <div class="chat-grid">
-
-    <div class="chat-card">
-      <h3 class="kick-heading">KICK LIVE CHAT</h3>
-      <iframe src="https://kick.com/madhupennemgaming/chatroom"
-        title="Kick Chat"></iframe>
-    </div>
-
-    <div class="chat-card">
-      <h3 class="youtube-heading">YOUTUBE LIVE CHAT</h3>
-      <div id="youtubePlaceholder">
-        YouTube chat appears when a live stream is available.
+  <section class="profile">
+    <div class="profile-title">
+      <div class="avatar">MP</div>
+      <div>
+        <h2>MADHU PENNEM GAMING</h2>
+        <p>Multi-platform live streaming control center</p>
       </div>
-      <iframe id="youtubeChat" title="YouTube Chat"></iframe>
     </div>
 
-  </div>
-</section>
+    <div class="platform-status">
+      <a href="https://kick.com/madhupennemgaming"
+         target="_blank" class="status kick-status">
+        <span class="dot"></span>
+        KICK : <b id="kickStatus">CHECKING</b>
+      </a>
 
-<footer>
-  MADHU GAMING DASHBOARD
-  <p id="lastUpdated">Waiting for update...</p>
-</footer>
+      <a href="https://youtube.com/@madhupennemgaming"
+         target="_blank" class="status yt-status">
+        <span class="dot"></span>
+        YOUTUBE : <b id="ytStatus">CHECKING</b>
+      </a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>YOUTUBE SUBSCRIBERS</span>
+      <strong id="subscribers">—</strong>
+      <small>YouTube channel</small>
+    </div>
+
+    <div class="stat-card">
+      <span>KICK FOLLOWERS</span>
+      <strong id="followers">—</strong>
+      <small>Kick channel</small>
+    </div>
+
+    <div class="stat-card">
+      <span>YOUTUBE LIVE</span>
+      <strong id="ytLiveCount">—</strong>
+      <small>Live broadcast status</small>
+    </div>
+
+    <div class="stat-card">
+      <span>KICK VIEWERS</span>
+      <strong id="kickViewers">—</strong>
+      <small>Live viewer count</small>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div>
+      <h3>CHAT CONTROL CENTER</h3>
+      <p>Manage your live chats</p>
+    </div>
+
+    <div class="buttons">
+      <button class="active" data-view="both">BOTH</button>
+      <button data-view="kick">KICK ONLY</button>
+      <button data-view="youtube">YOUTUBE ONLY</button>
+      <button id="showAll">SHOW ALL</button>
+      <button id="hideAll">HIDE ALL</button>
+      <button id="refresh">↻ REFRESH</button>
+    </div>
+  </section>
+
+  <section class="chat-grid">
+
+    <article class="chat-panel" id="kickPanel">
+      <div class="panel-heading">
+        <div>
+          <span class="platform-label kick-label">KICK</span>
+          <h3>Kick Live Chat</h3>
+          <p>@madhupennemgaming</p>
+        </div>
+        <a href="https://kick.com/madhupennemgaming"
+           target="_blank" class="open-link">OPEN ↗</a>
+      </div>
+
+      <div class="chat-frame">
+        <iframe
+          id="kickChat"
+          src="https://kick.com/popout/madhupennemgaming/chat"
+          title="Kick Live Chat"
+          loading="lazy"
+          allow="clipboard-write">
+        </iframe>
+      </div>
+    </article>
+
+    <article class="chat-panel" id="youtubePanel">
+      <div class="panel-heading">
+        <div>
+          <span class="platform-label yt-label">YOUTUBE</span>
+          <h3>YouTube Live Chat</h3>
+          <p>Madhu pennem</p>
+        </div>
+        <a href="https://youtube.com/@madhupennemgaming"
+           target="_blank" class="open-link">OPEN ↗</a>
+      </div>
+
+      <div class="chat-frame">
+        <div id="ytMessage" class="empty-message">
+          <div class="empty-icon">▶</div>
+          <h3>YOUTUBE CHAT</h3>
+          <p>Connect your YouTube API key to find the live stream and display its chat here.</p>
+          <a href="https://youtube.com/@madhupennemgaming"
+             target="_blank">VISIT YOUTUBE CHANNEL ↗</a>
+        </div>
+        <iframe
+          id="ytChat"
+          title="YouTube Live Chat"
+          allow="autoplay; encrypted-media"
+          hidden>
+        </iframe>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="settings">
+    <h3>API CONNECTION SETTINGS</h3>
+    <p>Enter your restricted YouTube Data API key to enable automatic YouTube statistics and live detection.</p>
+
+    <div class="api-row">
+      <input id="youtubeKey" type="password"
+        placeholder="Paste YouTube Data API key">
+      <button id="saveKey">SAVE API KEY</button>
+    </div>
+
+    <p id="apiMessage" class="api-message">
+      YouTube API: Not connected
+    </p>
+  </section>
+
+  <footer>
+    <h3>MADHU PENNEM GAMING</h3>
+    <p>POWERED BY KICK + YOUTUBE</p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
 
 </main>
-
-<script src="app.js"></script>
 </body>
 </html>
