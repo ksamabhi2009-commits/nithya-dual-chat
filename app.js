@@ -1,23 +1,16 @@
 
-const KICK_USERNAME = "madhupennemgaming";
-const YOUTUBE_CHANNEL = "@madhupennemgaming";
+const API_URL = "PASTE_BACKEND_URL_HERE";
 
-// Your backend API URL will be added here later.
-const API_URL = "";
-
-async function updateLiveStatus() {
+async function updateDashboard() {
   const kick = document.getElementById("kickStatus");
   const youtube = document.getElementById("youtubeStatus");
   const overall = document.getElementById("overallStatus");
 
-  if (!API_URL) {
-    kick.textContent = "UNKNOWN";
-    youtube.textContent = "UNKNOWN";
-    overall.textContent = "API NOT CONNECTED";
-    return;
-  }
-
   try {
+    if (API_URL === "PASTE_BACKEND_URL_HERE") {
+      throw new Error("Backend not connected");
+    }
+
     const response = await fetch(API_URL, {
       cache: "no-store"
     });
@@ -29,8 +22,8 @@ async function updateLiveStatus() {
     const kickLive = data.kick?.isLive === true;
     const youtubeLive = data.youtube?.isLive === true;
 
-    kick.textContent = kickLive ? "LIVE" : "OFFLINE";
-    youtube.textContent = youtubeLive ? "LIVE" : "OFFLINE";
+    kick.textContent = kickLive ? "KICK : LIVE" : "KICK : OFFLINE";
+    youtube.textContent = youtubeLive ? "YOUTUBE : LIVE" : "YOUTUBE : OFFLINE";
 
     overall.textContent =
       kickLive && youtubeLive ? "BOTH LIVE" :
@@ -38,21 +31,32 @@ async function updateLiveStatus() {
       youtubeLive ? "YOUTUBE LIVE" :
       "BOTH OFFLINE";
 
+    document.getElementById("viewers").textContent =
+      data.kick?.viewers ?? "--";
+
+    document.getElementById("subscribers").textContent =
+      data.youtube?.subscribers ?? "--";
+
+    if (data.youtube?.videoId) {
+      document.getElementById("youtubeChat").src =
+        "https://www.youtube.com/live_chat?v=" +
+        encodeURIComponent(data.youtube.videoId) +
+        "&embed_domain=" + location.hostname;
+
+      document.getElementById("youtubePlaceholder").style.display = "none";
+    }
+
+    document.getElementById("lastUpdated").textContent =
+      "Last checked: " + new Date().toLocaleTimeString();
+
   } catch (error) {
-    kick.textContent = "UNKNOWN";
-    youtube.textContent = "UNKNOWN";
-    overall.textContent = "CONNECTION ERROR";
+    overall.textContent = "STATUS NOT CONNECTED";
+    kick.textContent = "KICK : UNKNOWN";
+    youtube.textContent = "YOUTUBE : UNKNOWN";
+    document.getElementById("lastUpdated").textContent =
+      "Backend connection required.";
   }
 }
 
-updateLiveStatus();
-setInterval(updateLiveStatus, 30000);
-
-function showStreamStatus(kickLive, youtubeLive) {
-  document.getElementById("kickStatus").textContent =
-    kickLive ? "KICK LIVE" : "KICK OFFLINE";
-
-  document.getElementById("youtubeStatus").textContent =
-    youtubeLive ? "YOUTUBE LIVE" : "YOUTUBE OFFLINE";
-}
-
+updateDashboard();
+setInterval(updateDashboard, 30000);
