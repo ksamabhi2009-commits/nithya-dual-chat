@@ -47,3 +47,12 @@ async function updateLiveStatus() {
 
 updateLiveStatus();
 setInterval(updateLiveStatus, 30000);
+
+function showStreamStatus(kickLive, youtubeLive) {
+  document.getElementById("kickStatus").textContent =
+    kickLive ? "KICK LIVE" : "KICK OFFLINE";
+
+  document.getElementById("youtubeStatus").textContent =
+    youtubeLive ? "YOUTUBE LIVE" : "YOUTUBE OFFLINE";
+}
+
