@@ -3,81 +3,153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madhu Pennem Gaming Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0d;color:#eee;font:14px Arial,sans-serif}
+body{
+ margin:0;background:#0b0b0d;color:#eee;
+ font-family:Arial,Helvetica,sans-serif;font-size:14px
+}
 button,select{font:inherit}
-button{background:#080808;color:#eee;border:1px solid #444;padding:8px 11px;border-radius:9px;cursor:pointer}
+button{
+ background:#080808;color:#eee;border:1px solid #444;
+ padding:8px 11px;border-radius:9px;cursor:pointer
+}
 button:hover{border-color:#ff861b}
 button.active{background:#ff861b;color:#111;border-color:#ff861b}
 a{color:#e9c66d}
 .hidden{display:none!important}
 
-.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#050505;border-bottom:1px solid #444}
-.brand{font-size:20px;font-weight:bold;color:#e65353}
-.status{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+/* HEADER */
+.top{
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+ padding:8px 12px;background:#050505;border-bottom:1px solid #444
+}
+.brand-wrap{
+ display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:center;gap:5px
+}
+.brand{
+ font-size:22px;font-weight:bold;
+ background:linear-gradient(90deg,#ff4545,#ff9a36);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.gaming-logo{
+ width:105px;height:85px;object-fit:contain;display:block
+}
+.status{
+ padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold
+}
 .kick-status{background:#168b24;color:white}
 .yt-status{background:#a93d3d;color:white}
-.links{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.links{
+ margin-left:auto;display:flex;align-items:center;
+ gap:12px;flex-wrap:wrap
+}
 .title{padding:10px 12px;color:#b9aaa9;border-bottom:3px solid #303033}
 
-.stats{display:grid;grid-template-columns:1fr 1.4fr 1fr;border-bottom:1px solid #303033}
-.stat{text-align:center;padding:10px 5px;border-right:1px solid #38383b;min-width:0}
+/* STATISTICS */
+.stats{
+ display:grid;grid-template-columns:1fr 1.4fr 1fr;
+ border-bottom:1px solid #303033
+}
+.stat{
+ text-align:center;padding:10px 5px;
+ border-right:1px solid #38383b;min-width:0
+}
 .number{font-size:34px;font-weight:bold;line-height:1.15}
-.green{color:#62ec38}.orange{color:#ed8246}.red{color:#e85b58}.yellow{color:#f3c64a}
+.green{color:#62ec38}
+.orange{color:#ed8246}
+.red{color:#e85b58}
+.yellow{color:#f3c64a}
 .label{font-size:12px;color:#c4b5b1;margin-top:4px}
 
-.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px;border-bottom:1px solid #333}
+/* CONTROLS */
+.controls{
+ display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+ padding:8px;border-bottom:1px solid #333
+}
 .small-label{color:#bcaeaa}
-.livebar{padding:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-bottom:1px solid #333}
-select{background:#080808;color:#eee;border:1px solid #444;border-radius:8px;padding:10px}
+.livebar{
+ padding:9px;display:flex;align-items:center;
+ gap:9px;flex-wrap:wrap;border-bottom:1px solid #333
+}
+select{
+ background:#080808;color:#eee;border:1px solid #444;
+ border-radius:8px;padding:10px
+}
 .api{margin-left:auto;color:#aaa;font-size:12px}
 
-.main{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+/* CHAT PANELS */
+.main{
+ display:grid;grid-template-columns:1fr 1fr;min-height:500px
+}
 .panel{min-width:0;border-right:1px solid #444}
 .panel:last-child{border-right:0}
-.panel-head{min-height:44px;display:flex;align-items:center;padding:7px;gap:8px;border-bottom:1px solid #333}
+.panel-head{
+ min-height:44px;display:flex;align-items:center;
+ padding:7px;gap:8px;border-bottom:1px solid #333
+}
 .panel-head strong{font-size:15px}
 .kick-heading{color:#61e846}
 .yt-heading{color:#e45c59}
-.actions{margin-left:auto;display:flex;align-items:center;gap:7px}
+.actions{
+ margin-left:auto;display:flex;align-items:center;gap:7px
+}
 .actions button{padding:7px;font-size:12px}
-
-.chat-frame{display:block;width:100%;height:600px;border:0;background:#0b0b0d}
-.youtube-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #444}
+.chat-frame{
+ display:block;width:100%;height:600px;
+ border:0;background:#0b0b0d
+}
+.youtube-stats{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ border-bottom:1px solid #444
+}
 .youtube-stats .stat{padding:10px 3px}
 .youtube-stats .number{font-size:27px}
 .bottom-stat{text-align:center;padding:9px;border-bottom:1px solid #444}
 
+/* CUSTOMIZE POPUP */
 .settings{
  display:none;position:fixed;top:145px;right:10px;
  width:min(300px,calc(100vw - 20px));
- max-height:72vh;overflow-y:auto;
- background:#0c0c0e;color:#eee;padding:12px;
- border:1px solid #38383b;border-radius:12px;
- z-index:99999;box-shadow:0 8px 25px #000b
+ max-height:72vh;overflow-y:auto;background:#0c0c0e;
+ color:#eee;padding:12px;border:1px solid #38383b;
+ border-radius:12px;z-index:99999;box-shadow:0 8px 25px #000b
 }
 .settings.open{display:block}
 .custom-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
 .custom-actions button{font-size:11px;padding:8px 9px}
 .settings h4{color:#f2bd39;font-size:12px;margin:13px 0 7px}
-.check-row{display:flex;align-items:center;gap:10px;padding:7px 3px;font-size:13px;cursor:pointer}
-.check-row input{appearance:none;width:18px;height:18px;flex-shrink:0;margin:0;background:#171719;border:1px solid #777;border-radius:3px}
+.check-row{
+ display:flex;align-items:center;gap:10px;
+ padding:7px 3px;font-size:13px;cursor:pointer
+}
+.check-row input{
+ appearance:none;width:18px;height:18px;flex-shrink:0;
+ margin:0;background:#171719;border:1px solid #777;border-radius:3px
+}
 .check-row input:checked{background:#ff861b;border-color:#ff861b}
-.check-row input:checked:after{content:"✓";display:block;color:#111;font-weight:bold;text-align:center;line-height:16px}
+.check-row input:checked:after{
+ content:"✓";display:block;color:#111;font-weight:bold;
+ text-align:center;line-height:16px
+}
 .settings-footer{border-top:1px solid #333;margin-top:10px;padding-top:10px}
 .settings-footer button{width:100%}
 
+/* LAYOUT OPTIONS */
 body.kick-only .youtube-panel{display:none}
 body.yt-only .kick-panel{display:none}
-body.kick-only .main,body.yt-only .main,body.stacked .main{grid-template-columns:1fr}
+body.kick-only .main,
+body.yt-only .main,
+body.stacked .main{grid-template-columns:1fr}
 body.stacked .panel{border-right:0;border-bottom:1px solid #444}
 
 @media(max-width:600px){
- .brand{font-size:17px}
+ .brand{font-size:19px}
+ .gaming-logo{width:90px;height:75px}
  .links{margin-left:0;gap:8px}
  .links a{font-size:11px}
  .links button{font-size:11px;padding:7px}
@@ -102,9 +174,17 @@ body.stacked .panel{border-right:0;border-bottom:1px solid #444}
 <body>
 
 <header class="top">
- <div class="brand" id="brand">MADHU PENNEM GAMING</div>
+
+ <div class="brand-wrap" id="brand">
+  <div class="brand">MADHU PENNEM GAMING</div>
+  <video class="gaming-logo" autoplay muted loop playsinline>
+   <source src="madhu-logo.mp4" type="video/mp4">
+  </video>
+ </div>
+
  <span class="status kick-status">Kick: OFFLINE</span>
  <span class="status yt-status">YouTube: OFFLINE</span>
+
  <div class="links">
   <a href="https://kick.com/madhupennemgaming" target="_blank">Kick channel</a>
   <a href="https://youtube.com/@madhupennemgaming" target="_blank">YouTube channel</a>
@@ -171,12 +251,11 @@ body.stacked .panel{border-right:0;border-bottom:1px solid #444}
    </div>
   </div>
 
-  <!-- REAL KICK CHAT EMBED -->
   <iframe
    id="kickChat"
    class="chat-frame"
    src="https://kick.com/popout/madhupennemgaming/chat"
-   title="Madhu Pennem Gaming Kick live chat"
+   title="Madhu Pennem Gaming Kick chat"
    loading="eager"
    allow="clipboard-write"
    referrerpolicy="strict-origin-when-cross-origin">
@@ -214,7 +293,7 @@ body.stacked .panel{border-right:0;border-bottom:1px solid #444}
    </div>
   </div>
 
-  <div style="height:600px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:15px" id="youtubeChat">
+  <div id="youtubeChat" style="height:600px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:15px">
    YouTube live video has not been connected yet.
   </div>
 
@@ -223,6 +302,7 @@ body.stacked .panel{border-right:0;border-bottom:1px solid #444}
 
 <!-- CUSTOMIZE DASHBOARD -->
 <div class="settings" id="settings">
+
  <div class="custom-actions">
   <button onclick="setAll(true)">Show all</button>
   <button onclick="setAll(false)">Hide all</button>
@@ -240,6 +320,7 @@ body.stacked .panel{border-right:0;border-bottom:1px solid #444}
  <label class="check-row"><input type="checkbox" checked data-target="ytMessages" onchange="changeItem(this)">YouTube chat messages</label>
 
  <h4>Dashboard panels</h4>
+
  <label class="check-row"><input type="checkbox" checked data-target="kickPanel" onchange="changeItem(this)">Kick live chat</label>
  <label class="check-row"><input type="checkbox" checked data-target="youtubePanel" onchange="changeItem(this)">YouTube live chat</label>
 
@@ -292,6 +373,7 @@ function setAll(value){
 }
 
 function resetDashboard(){
+ try{localStorage.removeItem('mpgVisibility');}catch(e){}
  document.querySelectorAll('[data-target]').forEach(box=>{
   box.checked=defaults[box.dataset.target]!==false;
   changeItem(box);
@@ -319,7 +401,7 @@ function activate(ids,selected){
 function setLayout(mode){
  document.body.classList.toggle('stacked',mode==='stack');
  activate(['autoBtn','sideBtn','stackBtn'],
-  mode==='auto'?'autoBtn':mode==='side'?'sideBtn':'stackBtn');
+ mode==='auto'?'autoBtn':mode==='side'?'sideBtn':'stackBtn');
 }
 
 function setShow(mode){
@@ -327,7 +409,7 @@ function setShow(mode){
  if(mode==='kick')document.body.classList.add('kick-only');
  if(mode==='yt')document.body.classList.add('yt-only');
  activate(['bothBtn','kickBtn','ytBtn'],
-  mode==='both'?'bothBtn':mode==='kick'?'kickBtn':'ytBtn');
+ mode==='both'?'bothBtn':mode==='kick'?'kickBtn':'ytBtn');
 }
 
 function setNumbers(mode){
@@ -335,7 +417,7 @@ function setNumbers(mode){
  document.querySelector('.youtube-stats').classList.toggle('hidden',!separate);
  document.getElementById('combinedStat').classList.toggle('hidden',separate);
  activate(['combinedBtn','separateBtn'],
-  separate?'separateBtn':'combinedBtn');
+ separate?'separateBtn':'combinedBtn');
 }
 
 function reloadKick(){
