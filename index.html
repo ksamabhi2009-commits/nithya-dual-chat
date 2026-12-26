@@ -3,170 +3,79 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Madhu Pennem Gaming Dashboard</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b0b0d;color:#eee;
- font-family:Arial,Helvetica,sans-serif;font-size:14px
-}
-button,select,input{font:inherit}
-button{
- background:#080808;color:#eee;border:1px solid #444;
- padding:9px 12px;border-radius:9px;cursor:pointer
-}
+body{margin:0;background:#0b0b0d;color:#eee;font:14px Arial,sans-serif}
+button,select{font:inherit}
+button{background:#080808;color:#eee;border:1px solid #444;padding:8px 11px;border-radius:9px;cursor:pointer}
 button:hover{border-color:#ff861b}
 button.active{background:#ff861b;color:#111;border-color:#ff861b}
 a{color:#e9c66d}
 .hidden{display:none!important}
 
-/* TOP BAR */
-.top{
- display:flex;align-items:center;gap:8px;flex-wrap:wrap;
- padding:8px 12px;background:#050505;
- border-bottom:1px solid #444;position:relative
-}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#050505;border-bottom:1px solid #444}
 .brand{font-size:20px;font-weight:bold;color:#e65353}
-.status{
- padding:5px 10px;border-radius:20px;
- font-size:12px;font-weight:bold
-}
+.status{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .kick-status{background:#168b24;color:white}
 .yt-status{background:#a93d3d;color:white}
-.links{
- margin-left:auto;display:flex;align-items:center;
- gap:12px;flex-wrap:wrap
-}
-.links a{font-size:13px}
-.title{
- padding:10px 12px;color:#b9aaa9;
- border-bottom:3px solid #303033
-}
+.links{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title{padding:10px 12px;color:#b9aaa9;border-bottom:3px solid #303033}
 
-/* MAIN STATISTICS */
-.stats{
- display:grid;grid-template-columns:1fr 1.4fr 1fr;
- border-bottom:1px solid #303033
-}
-.stat{
- text-align:center;padding:10px 5px;
- border-right:1px solid #38383b;min-width:0
-}
-.stat:last-child{border-right:0}
+.stats{display:grid;grid-template-columns:1fr 1.4fr 1fr;border-bottom:1px solid #303033}
+.stat{text-align:center;padding:10px 5px;border-right:1px solid #38383b;min-width:0}
 .number{font-size:34px;font-weight:bold;line-height:1.15}
-.green{color:#62ec38}
-.orange{color:#ed8246}
-.red{color:#e85b58}
-.yellow{color:#f3c64a}
+.green{color:#62ec38}.orange{color:#ed8246}.red{color:#e85b58}.yellow{color:#f3c64a}
 .label{font-size:12px;color:#c4b5b1;margin-top:4px}
 
-/* CONTROLS */
-.controls{
- display:flex;align-items:center;gap:7px;
- flex-wrap:wrap;padding:8px;
- border-bottom:1px solid #333
-}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px;border-bottom:1px solid #333}
 .small-label{color:#bcaeaa}
-.livebar{
- padding:9px;display:flex;align-items:center;
- gap:9px;flex-wrap:wrap;border-bottom:1px solid #333
-}
-select{
- background:#080808;color:#eee;
- border:1px solid #444;border-radius:8px;
- padding:10px;max-width:100%
-}
+.livebar{padding:9px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;border-bottom:1px solid #333}
+select{background:#080808;color:#eee;border:1px solid #444;border-radius:8px;padding:10px}
 .api{margin-left:auto;color:#aaa;font-size:12px}
 
-/* CHAT PANELS */
-.main{
- display:grid;grid-template-columns:1fr 1fr;
- min-height:420px
-}
+.main{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
 .panel{min-width:0;border-right:1px solid #444}
 .panel:last-child{border-right:0}
-.panel-head{
- min-height:44px;display:flex;align-items:center;
- padding:7px;gap:8px;border-bottom:1px solid #333
-}
+.panel-head{min-height:44px;display:flex;align-items:center;padding:7px;gap:8px;border-bottom:1px solid #333}
 .panel-head strong{font-size:15px}
 .kick-heading{color:#61e846}
 .yt-heading{color:#e45c59}
-.actions{
- margin-left:auto;display:flex;align-items:center;
- gap:7px;flex-wrap:wrap
-}
+.actions{margin-left:auto;display:flex;align-items:center;gap:7px}
 .actions button{padding:7px;font-size:12px}
-.chat-placeholder{
- height:420px;display:flex;align-items:center;
- justify-content:center;flex-direction:column;
- gap:12px;color:#aaa;text-align:center;padding:12px
-}
-.chat-placeholder strong{color:#eee}
-.chat-frame{
- width:100%;height:420px;border:0;background:#0b0b0d
-}
-.youtube-stats{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- border-bottom:1px solid #444
-}
+
+.chat-frame{display:block;width:100%;height:600px;border:0;background:#0b0b0d}
+.youtube-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #444}
 .youtube-stats .stat{padding:10px 3px}
 .youtube-stats .number{font-size:27px}
-.bottom-stat{
- text-align:center;padding:9px;
- border-bottom:1px solid #444
-}
-.bottom-stat .number{font-size:34px}
+.bottom-stat{text-align:center;padding:9px;border-bottom:1px solid #444}
 
-/* CUSTOMIZE POPUP */
 .settings{
- display:none;position:fixed;
- top:145px;right:10px;
+ display:none;position:fixed;top:145px;right:10px;
  width:min(300px,calc(100vw - 20px));
  max-height:72vh;overflow-y:auto;
- background:#0c0c0e;color:#eee;
- padding:12px;border:1px solid #38383b;
- border-radius:12px;z-index:99999;
- box-shadow:0 8px 25px #000b
+ background:#0c0c0e;color:#eee;padding:12px;
+ border:1px solid #38383b;border-radius:12px;
+ z-index:99999;box-shadow:0 8px 25px #000b
 }
 .settings.open{display:block}
-.custom-actions{
- display:flex;gap:6px;flex-wrap:wrap;
- margin-bottom:13px
-}
+.custom-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
 .custom-actions button{font-size:11px;padding:8px 9px}
-.settings h4{
- color:#f2bd39;font-size:12px;
- margin:13px 0 7px
-}
-.check-row{
- display:flex;align-items:center;gap:10px;
- padding:7px 3px;color:#eee;
- font-size:13px;cursor:pointer
-}
-.check-row input{
- appearance:none;-webkit-appearance:none;
- width:18px;height:18px;flex-shrink:0;
- margin:0;background:#171719;
- border:1px solid #777;border-radius:3px;
- cursor:pointer
-}
-.check-row input:checked{
- background:#ff861b;border-color:#ff861b
-}
-.check-row input:checked:after{
- content:"✓";display:block;color:#111;
- font-weight:bold;text-align:center;line-height:16px
-}
-.settings-footer{
- border-top:1px solid #333;
- margin-top:10px;padding-top:10px
-}
+.settings h4{color:#f2bd39;font-size:12px;margin:13px 0 7px}
+.check-row{display:flex;align-items:center;gap:10px;padding:7px 3px;font-size:13px;cursor:pointer}
+.check-row input{appearance:none;width:18px;height:18px;flex-shrink:0;margin:0;background:#171719;border:1px solid #777;border-radius:3px}
+.check-row input:checked{background:#ff861b;border-color:#ff861b}
+.check-row input:checked:after{content:"✓";display:block;color:#111;font-weight:bold;text-align:center;line-height:16px}
+.settings-footer{border-top:1px solid #333;margin-top:10px;padding-top:10px}
 .settings-footer button{width:100%}
 
-/* MOBILE */
+body.kick-only .youtube-panel{display:none}
+body.yt-only .kick-panel{display:none}
+body.kick-only .main,body.yt-only .main,body.stacked .main{grid-template-columns:1fr}
+body.stacked .panel{border-right:0;border-bottom:1px solid #444}
+
 @media(max-width:600px){
  .brand{font-size:17px}
  .links{margin-left:0;gap:8px}
@@ -184,34 +93,18 @@ select{
  .panel-head strong{font-size:13px}
  .actions{gap:4px}
  .actions button{font-size:10px;padding:5px}
- .chat-placeholder,.chat-frame{height:350px}
- .settings{
-  top:125px;right:8px;
-  width:min(300px,calc(100vw - 16px))
- }
-}
-
-/* LAYOUT OPTIONS */
-body.kick-only .youtube-panel{display:none}
-body.yt-only .kick-panel{display:none}
-body.kick-only .main,
-body.yt-only .main,
-body.stacked .main{grid-template-columns:1fr}
-body.stacked .panel{
- border-right:0;border-bottom:1px solid #444
+ .chat-frame{height:600px}
+ .settings{top:125px;right:8px;width:min(300px,calc(100vw - 16px))}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP BAR -->
 <header class="top">
  <div class="brand" id="brand">MADHU PENNEM GAMING</div>
-
- <span class="status kick-status" id="kickStatus">Kick: OFFLINE</span>
- <span class="status yt-status" id="ytStatus">YouTube: OFFLINE</span>
-
+ <span class="status kick-status">Kick: OFFLINE</span>
+ <span class="status yt-status">YouTube: OFFLINE</span>
  <div class="links">
   <a href="https://kick.com/madhupennemgaming" target="_blank">Kick channel</a>
   <a href="https://youtube.com/@madhupennemgaming" target="_blank">YouTube channel</a>
@@ -220,33 +113,24 @@ body.stacked .panel{
  </div>
 </header>
 
-<div class="title" id="streamTitle">
- Madhu Pennem Gaming Live Stream
-</div>
+<div class="title">Madhu Pennem Gaming Live Stream</div>
 
-<!-- TOP STATISTICS -->
 <section class="stats">
-
  <div class="stat" data-item="kickFollowers">
-  <div class="number green" id="followers">--</div>
+  <div class="number green">--</div>
   <div class="label">Kick followers</div>
  </div>
-
  <div class="stat" data-item="totalViewers">
-  <div class="number orange" id="totalViewers">--</div>
+  <div class="number orange">--</div>
   <div class="label">Total live viewers</div>
  </div>
-
  <div class="stat" data-item="ytSubscribers">
-  <div class="number red" id="subscribers">--</div>
+  <div class="number red">--</div>
   <div class="label">YouTube subscribers</div>
  </div>
-
 </section>
 
-<!-- CONTROLS -->
 <div class="controls">
-
  <span class="small-label">Layout:</span>
  <button class="active" id="autoBtn" onclick="setLayout('auto')">Auto</button>
  <button id="sideBtn" onclick="setLayout('side')">Side by side</button>
@@ -260,24 +144,18 @@ body.stacked .panel{
  <span class="small-label">YouTube numbers:</span>
  <button id="combinedBtn" onclick="setNumbers('combined')">Combined</button>
  <button class="active" id="separateBtn" onclick="setNumbers('separate')">Separate</button>
-
 </div>
 
-<!-- LIVE STREAM BAR -->
 <div class="livebar">
  <span class="small-label">Live stream:</span>
-
- <select id="streamSelect">
+ <select>
   <option>Madhu Pennem Gaming Live Stream</option>
  </select>
-
  <span class="api">API: Not connected</span>
 </div>
 
-<!-- DASHBOARD -->
 <main class="main">
 
- <!-- KICK -->
  <section class="panel kick-panel" data-item="kickPanel">
 
   <div class="stat" data-item="kickViewers">
@@ -287,41 +165,40 @@ body.stacked .panel{
 
   <div class="panel-head">
    <strong class="kick-heading">Kick live chat</strong>
-
    <div class="actions">
     <button onclick="reloadKick()">Reload chat</button>
     <a href="https://kick.com/madhupennemgaming" target="_blank">Open on Kick</a>
    </div>
   </div>
 
-  <div class="chat-placeholder" id="kickChat">
-   <strong>Kick live chat</strong>
-   <span>Open your Kick channel to view live chat.</span>
-   <a href="https://kick.com/madhupennemgaming" target="_blank">Open Kick channel</a>
-  </div>
+  <!-- REAL KICK CHAT EMBED -->
+  <iframe
+   id="kickChat"
+   class="chat-frame"
+   src="https://kick.com/popout/madhupennemgaming/chat"
+   title="Madhu Pennem Gaming Kick live chat"
+   loading="eager"
+   allow="clipboard-write"
+   referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
 
  </section>
 
- <!-- YOUTUBE -->
  <section class="panel youtube-panel" data-item="youtubePanel">
 
   <div class="youtube-stats">
-
    <div class="stat" data-item="ytViewers">
     <div class="number red">--</div>
     <div class="label">Viewers</div>
    </div>
-
    <div class="stat" data-item="ytLikes">
     <div class="number yellow">--</div>
     <div class="label">Likes</div>
    </div>
-
    <div class="stat" data-item="ytMessages">
     <div class="number red">--</div>
     <div class="label">Live chat messages</div>
    </div>
-
   </div>
 
   <div class="bottom-stat hidden" id="combinedStat">
@@ -331,17 +208,14 @@ body.stacked .panel{
 
   <div class="panel-head">
    <strong class="yt-heading">YouTube live chat</strong>
-
    <div class="actions">
     <button onclick="reloadYoutube()">Reload chat</button>
     <a href="https://youtube.com/@madhupennemgaming" target="_blank">Open on YouTube</a>
    </div>
   </div>
 
-  <div class="chat-placeholder" id="youtubeChat">
-   <strong>YouTube live chat</strong>
-   <span>YouTube live video has not been connected yet.</span>
-   <a href="https://youtube.com/@madhupennemgaming" target="_blank">Open YouTube channel</a>
+  <div style="height:600px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:15px" id="youtubeChat">
+   YouTube live video has not been connected yet.
   </div>
 
  </section>
@@ -349,82 +223,36 @@ body.stacked .panel{
 
 <!-- CUSTOMIZE DASHBOARD -->
 <div class="settings" id="settings">
-
  <div class="custom-actions">
-  <button onclick="showAll()">Show all</button>
-  <button onclick="hideAll()">Hide all</button>
+  <button onclick="setAll(true)">Show all</button>
+  <button onclick="setAll(false)">Hide all</button>
   <button onclick="resetDashboard()">Reset to default</button>
  </div>
 
  <h4>General statistics</h4>
 
- <label class="check-row">
-  <input type="checkbox" checked data-target="kickFollowers" onchange="changeItem(this)">
-  Kick followers
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="kickViewers" onchange="changeItem(this)">
-  Kick live viewers
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="ytSubscribers" onchange="changeItem(this)">
-  YouTube subscribers
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="ytViewers" onchange="changeItem(this)">
-  YouTube live viewers
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="totalViewers" onchange="changeItem(this)">
-  Total live viewers
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="ytLikes" onchange="changeItem(this)">
-  YouTube likes
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="ytMessages" onchange="changeItem(this)">
-  YouTube chat messages
- </label>
+ <label class="check-row"><input type="checkbox" checked data-target="kickFollowers" onchange="changeItem(this)">Kick followers</label>
+ <label class="check-row"><input type="checkbox" checked data-target="kickViewers" onchange="changeItem(this)">Kick live viewers</label>
+ <label class="check-row"><input type="checkbox" checked data-target="ytSubscribers" onchange="changeItem(this)">YouTube subscribers</label>
+ <label class="check-row"><input type="checkbox" checked data-target="ytViewers" onchange="changeItem(this)">YouTube live viewers</label>
+ <label class="check-row"><input type="checkbox" checked data-target="totalViewers" onchange="changeItem(this)">Total live viewers</label>
+ <label class="check-row"><input type="checkbox" checked data-target="ytLikes" onchange="changeItem(this)">YouTube likes</label>
+ <label class="check-row"><input type="checkbox" checked data-target="ytMessages" onchange="changeItem(this)">YouTube chat messages</label>
 
  <h4>Dashboard panels</h4>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="kickPanel" onchange="changeItem(this)">
-  Kick live chat
- </label>
-
- <label class="check-row">
-  <input type="checkbox" checked data-target="youtubePanel" onchange="changeItem(this)">
-  YouTube live chat
- </label>
+ <label class="check-row"><input type="checkbox" checked data-target="kickPanel" onchange="changeItem(this)">Kick live chat</label>
+ <label class="check-row"><input type="checkbox" checked data-target="youtubePanel" onchange="changeItem(this)">YouTube live chat</label>
 
  <div class="settings-footer">
   <button onclick="toggleSettings()">Close customize dashboard</button>
  </div>
-
 </div>
 
 <script>
-
-/* CUSTOMIZE DASHBOARD */
-
-const defaultSettings = {
- kickFollowers:true,
- kickViewers:true,
- ytSubscribers:true,
- ytViewers:true,
- totalViewers:true,
- ytLikes:true,
- ytMessages:true,
- kickPanel:true,
- youtubePanel:true
+const defaults={
+ kickFollowers:true,kickViewers:true,ytSubscribers:true,
+ ytViewers:true,totalViewers:true,ytLikes:true,ytMessages:true,
+ kickPanel:true,youtubePanel:true
 };
 
 function toggleSettings(){
@@ -434,32 +262,25 @@ function toggleSettings(){
 function toggleLogo(){
  const logo=document.getElementById('brand');
  logo.classList.toggle('hidden');
-
  document.getElementById('logoButton').textContent=
  logo.classList.contains('hidden')?'Show logo':'Hide logo';
 }
 
 function saveVisibility(){
  const values={};
-
  document.querySelectorAll('[data-target]').forEach(box=>{
   values[box.dataset.target]=box.checked;
  });
-
- try{
-  localStorage.setItem('mpgVisibility',JSON.stringify(values));
- }catch(e){}
+ try{localStorage.setItem('mpgVisibility',JSON.stringify(values));}catch(e){}
 }
 
-function changeItem(checkbox){
- const key=checkbox.dataset.target;
-
- document.querySelectorAll('[data-item]').forEach(element=>{
-  if(element.dataset.item===key){
-   element.classList.toggle('hidden',!checkbox.checked);
+function changeItem(box){
+ const key=box.dataset.target;
+ document.querySelectorAll('[data-item]').forEach(el=>{
+  if(el.dataset.item===key){
+   el.classList.toggle('hidden',!box.checked);
   }
  });
-
  saveVisibility();
 }
 
@@ -470,12 +291,9 @@ function setAll(value){
  });
 }
 
-function showAll(){setAll(true)}
-function hideAll(){setAll(false)}
-
 function resetDashboard(){
  document.querySelectorAll('[data-target]').forEach(box=>{
-  box.checked=defaultSettings[box.dataset.target]!==false;
+  box.checked=defaults[box.dataset.target]!==false;
   changeItem(box);
  });
 }
@@ -483,9 +301,7 @@ function resetDashboard(){
 function loadVisibility(){
  try{
   const saved=JSON.parse(localStorage.getItem('mpgVisibility')||'null');
-
   if(!saved)return;
-
   document.querySelectorAll('[data-target]').forEach(box=>{
    if(typeof saved[box.dataset.target]==='boolean'){
     box.checked=saved[box.dataset.target];
@@ -495,98 +311,45 @@ function loadVisibility(){
  }catch(e){}
 }
 
-/* LAYOUT CONTROLS */
-
 function activate(ids,selected){
- ids.forEach(id=>{
-  document.getElementById(id).classList.remove('active');
- });
+ ids.forEach(id=>document.getElementById(id).classList.remove('active'));
  document.getElementById(selected).classList.add('active');
 }
 
 function setLayout(mode){
  document.body.classList.toggle('stacked',mode==='stack');
-
- activate(
-  ['autoBtn','sideBtn','stackBtn'],
-  mode==='auto'?'autoBtn':mode==='side'?'sideBtn':'stackBtn'
- );
+ activate(['autoBtn','sideBtn','stackBtn'],
+  mode==='auto'?'autoBtn':mode==='side'?'sideBtn':'stackBtn');
 }
 
 function setShow(mode){
  document.body.classList.remove('kick-only','yt-only');
-
  if(mode==='kick')document.body.classList.add('kick-only');
  if(mode==='yt')document.body.classList.add('yt-only');
-
- activate(
-  ['bothBtn','kickBtn','ytBtn'],
-  mode==='both'?'bothBtn':mode==='kick'?'kickBtn':'ytBtn'
- );
+ activate(['bothBtn','kickBtn','ytBtn'],
+  mode==='both'?'bothBtn':mode==='kick'?'kickBtn':'ytBtn');
 }
 
 function setNumbers(mode){
  const separate=mode==='separate';
-
  document.querySelector('.youtube-stats').classList.toggle('hidden',!separate);
  document.getElementById('combinedStat').classList.toggle('hidden',separate);
-
- activate(
-  ['combinedBtn','separateBtn'],
-  separate?'separateBtn':'combinedBtn'
- );
+ activate(['combinedBtn','separateBtn'],
+  separate?'separateBtn':'combinedBtn');
 }
 
-/* YOUTUBE CHAT */
-
-function loadYoutubeChat(videoId){
- const area=document.getElementById('youtubeChat');
-
- if(!videoId){
-  area.className='chat-placeholder';
-  area.innerHTML=
-   '<strong>YouTube live chat</strong>'+
-   '<span>YouTube live video has not been connected yet.</span>'+
-   '<a href="https://youtube.com/@madhupennemgaming" target="_blank">Open YouTube channel</a>';
-  return;
- }
-
- const url='https://www.youtube.com/live_chat?v='+
-  encodeURIComponent(videoId)+
-  '&embed_domain='+encodeURIComponent(location.hostname);
-
- area.className='';
- area.innerHTML='';
-
- const frame=document.createElement('iframe');
- frame.className='chat-frame';
- frame.src=url;
- frame.title='YouTube live chat';
- frame.allowFullscreen=true;
-
- area.appendChild(frame);
+function reloadKick(){
+ const frame=document.getElementById('kickChat');
+ frame.src='https://kick.com/popout/madhupennemgaming/chat';
 }
 
 function reloadYoutube(){
- loadYoutubeChat(localStorage.getItem('mpgVideo')||'');
+ document.getElementById('youtubeChat').textContent=
+ 'YouTube live video has not been connected yet.';
 }
-
-/* KICK CHAT */
-
-function reloadKick(){
- window.open('https://kick.com/madhupennemgaming','_blank');
-}
-
-/* START */
 
 loadVisibility();
 setNumbers('separate');
-
-const savedVideo=localStorage.getItem('mpgVideo');
-if(savedVideo){
- loadYoutubeChat(savedVideo);
-}
-
 </script>
 
 </body>
