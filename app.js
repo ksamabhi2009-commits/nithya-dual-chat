@@ -1,158 +1,154 @@
-const defaults = {
-  kickViewers: true,
-  kickFollowers: true,
-  totalViewers: true,
-  youtubeSubs: true,
-  youtubeViewers: true,
-  youtubeLikes: true,
-  kickChat: true,
-  youtubeChat: true
-};
 
-const labels = {
-  kickViewers: "Kick live viewers",
-  kickFollowers: "Kick followers",
-  totalViewers: "Total live viewers",
-  youtubeSubs: "YouTube subscribers",
-  youtubeViewers: "YouTube live viewers",
-  youtubeLikes: "YouTube likes",
-  kickChat: "Kick live chat",
-  youtubeChat: "YouTube live chat"
-};
+const videoInput = document.getElementById('videoInput');
 
-let visible = { ...defaults };
-
-const customizeBtn = document.getElementById("customizeBtn");
-const customizePanel = document.getElementById("customizePanel");
-const options = document.getElementById("visibilityOptions");
-
-function drawOptions() {
-  options.innerHTML = "";
-
-  Object.keys(labels).forEach(key => {
-    const label = document.createElement("label");
-    const checkbox = document.createElement("input");
-
-    checkbox.type = "checkbox";
-    checkbox.checked = visible[key];
-
-    checkbox.addEventListener("change", () => {
-      visible[key] = checkbox.checked;
-      applyVisibility();
-    });
-
-    label.appendChild(checkbox);
-    label.appendChild(document.createTextNode(labels[key]));
-    options.appendChild(label);
-  });
+function toggleSettings(){
+  document.getElementById('settings').classList.toggle('open');
 }
 
-function applyVisibility() {
-  document.querySelectorAll("[data-item]").forEach(item => {
-    const key = item.dataset.item;
-    item.classList.toggle("hidden", !visible[key]);
-  });
+function toggleLogo(){
+  const brand = document.querySelector('.brand');
+  brand.classList.toggle('hidden');
+  document.getElementById('logoButton').textContent =
+    brand.classList.contains('hidden') ? 'Show logo' : 'Hide logo';
 }
 
-customizeBtn.addEventListener("click", () => {
-  customizePanel.classList.toggle("hidden");
-  customizeBtn.textContent = customizePanel.classList.contains("hidden")
-    ? "⚙ Customize dashboard ▾"
-    : "⚙ Customize dashboard ▴";
-});
-
-document.getElementById("showAll").addEventListener("click", () => {
-  visible = Object.fromEntries(
-    Object.keys(defaults).map(key => [key, true])
+function activateButton(ids, selected){
+  ids.forEach(id =>
+    document.getElementById(id).classList.remove('active')
   );
-  drawOptions();
-  applyVisibility();
-});
-
-document.getElementById("hideAll").addEventListener("click", () => {
-  visible = Object.fromEntries(
-    Object.keys(defaults).map(key => [key, false])
-  );
-  drawOptions();
-  applyVisibility();
-});
-
-document.getElementById("reset").addEventListener("click", () => {
-  visible = { ...defaults };
-  drawOptions();
-  applyVisibility();
-
-  document.getElementById("kickPanel").classList.remove("hidden");
-  document.getElementById("youtubePanel").classList.remove("hidden");
-});
-
-function setupChoices(groupId, callback) {
-  const group = document.getElementById(groupId);
-
-  group.querySelectorAll(".choice").forEach(button => {
-    button.addEventListener("click", () => {
-      group.querySelectorAll(".choice").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      callback(button.dataset.value);
-    });
-  });
+  document.getElementById(selected).classList.add('active');
 }
 
-setupChoices("layoutButtons", value => {
-  const grid = document.getElementById("chatGrid");
-  grid.classList.toggle("stacked", value === "stacked");
-  grid.style.gridTemplateColumns =
-    value === "side" ? "repeat(2, minmax(0, 1fr))" : "";
-});
+function setLayout(layout){
+  document.body.classList.remove('stacked');
 
-setupChoices("showButtons", value => {
-  const kick = document.getElementById("kickPanel");
-  const youtube = document.getElementById("youtubePanel");
-
-  kick.classList.toggle("hidden", value === "youtube");
-  youtube.classList.toggle("hidden", value === "kick");
-});
-
-setupChoices("numberButtons", value => {
-  const total = document.querySelector('[data-item="totalViewers"]');
-  total.querySelector("p").textContent =
-    value === "combined"
-      ? "Total live viewers"
-      : "Combined viewers (separate platform stats)";
-});
-
-document.getElementById("logoToggle").addEventListener("click", event => {
-  const logo = document.getElementById("logo");
-  logo.classList.toggle("hidden");
-  event.target.textContent = logo.classList.contains("hidden")
-    ? "Show logo"
-    : "Hide logo";
-});
-
-document.getElementById("barToggle").addEventListener("click", event => {
-  document.body.classList.toggle("bar-hidden");
-  event.target.textContent = document.body.classList.contains("bar-hidden")
-    ? "Show bar"
-    : "Hide bar";
-});
-
-document.getElementById("reloadKick").addEventListener("click", () => {
-  const frame = document.getElementById("kickFrame");
-  frame.src = "https://kick.com/popout/madhupennemgaming/chat";
-});
-
-document.getElementById("reloadYoutube").addEventListener("click", () => {
-  const frame = document.getElementById("youtubeFrame");
-
-  if (!frame.classList.contains("hidden") && frame.src) {
-    frame.src = frame.src;
-  } else {
-    document.getElementById("youtubePlaceholder").classList.remove("hidden");
+  if(layout === 'stack'){
+    document.body.classList.add('stacked');
   }
-});
 
-drawOptions();
-applyVisibility();
+  activateButton(
+    ['autoBtn','sideBtn','stackBtn'],
+    layout === 'auto' ? 'autoBtn' :
+    layout === 'side' ? 'sideBtn' : 'stackBtn'
+  );
+}
+
+function setShow(show){
+  document.body.classList.remove('kick-only','yt-only');
+
+  if(show === 'kick') document.body.classList.add('kick-only');
+  if(show === 'yt') document.body.classList.add('yt-only');
+
+  activateButton(
+    ['bothBtn','kickBtn','ytBtn'],
+    show === 'both' ? 'bothBtn' :
+    show === 'kick' ? 'kickBtn' : 'ytBtn'
+  );
+}
+
+function setNumbers(mode){
+  const separate = mode === 'separate';
+
+  document.getElementById('ytStats').classList.toggle('hidden',!separate);
+  document.getElementById('combinedStat').classList.toggle('hidden',separate);
+
+  activateButton(
+    ['combinedBtn','separateBtn'],
+    separate ? 'separateBtn' : 'combinedBtn'
+  );
+}
+
+function getVideoId(value){
+  value = value.trim();
+  if(!value) return '';
+
+  try{
+    const url = new URL(value);
+
+    if(url.hostname.includes('youtu.be')){
+      return url.pathname.slice(1);
+    }
+
+    return url.searchParams.get('v') ||
+      url.pathname.split('/').filter(Boolean).pop();
+  }catch(e){
+    return value;
+  }
+}
+
+function saveSettings(){
+  const title = document.getElementById('titleInput').value.trim();
+  const videoId = getVideoId(videoInput.value);
+
+  if(title){
+    document.getElementById('streamTitle').textContent = title;
+    document.title = title;
+    localStorage.setItem('mpgTitle',title);
+  }
+
+  localStorage.setItem('mpgVideo',videoId);
+  loadYoutubeChat(videoId);
+
+  document.getElementById('settings').classList.remove('open');
+}
+
+function loadYoutubeChat(videoId){
+  const area = document.getElementById('youtubeChat');
+
+  if(!videoId){
+    area.className = 'chat-placeholder';
+    area.innerHTML =
+      '<strong>YouTube live chat</strong>' +
+      '<span>Add your current live video ID in Customize dashboard.</span>' +
+      '<a href="https://www.youtube.com/@madhupennemgaming" target="_blank">Open YouTube channel</a>';
+    return;
+  }
+
+  const domain = location.hostname;
+  const url =
+    'https://www.youtube.com/live_chat?v=' +
+    encodeURIComponent(videoId) +
+    '&embed_domain=' +
+    encodeURIComponent(domain);
+
+  area.className = '';
+  area.innerHTML = '';
+
+  const frame = document.createElement('iframe');
+  frame.className = 'chat-frame';
+  frame.src = url;
+  frame.title = 'YouTube live chat';
+  frame.allowFullscreen = true;
+
+  area.appendChild(frame);
+}
+
+function reloadChat(type){
+  if(type === 'youtube'){
+    loadYoutubeChat(localStorage.getItem('mpgVideo') || '');
+  }else{
+    window.open(
+      'https://kick.com/madhupennemgaming',
+      '_blank'
+    );
+  }
+}
+
+function loadSavedSettings(){
+  const title = localStorage.getItem('mpgTitle');
+  const video = localStorage.getItem('mpgVideo');
+
+  if(title){
+    document.getElementById('titleInput').value = title;
+    document.getElementById('streamTitle').textContent = title;
+    document.title = title;
+  }
+
+  if(video){
+    videoInput.value = video;
+    loadYoutubeChat(video);
+  }
+}
+
+loadSavedSettings();
+setNumbers('separate');
