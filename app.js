@@ -1,154 +1,197 @@
+/* =========================================
+   MADHU PENNEM GAMING
+   LIVE STREAMING DASHBOARD
+========================================= */
 
-const videoInput = document.getElementById('videoInput');
+const CONFIG = {
+  kickUsername: "madhupennemgaming",
+  kickChannel: "https://kick.com/madhupennemgaming",
+  youtubeChannel: "https://youtube.com/@madhupennemgaming",
+  refreshInterval: 30000
+};
 
-function toggleSettings(){
-  document.getElementById('settings').classList.toggle('open');
-}
+const state = {
+  kickOnline: null,
+  youtubeOnline: null,
+  activePlatform: "kick"
+};
 
-function toggleLogo(){
-  const brand = document.querySelector('.brand');
-  brand.classList.toggle('hidden');
-  document.getElementById('logoButton').textContent =
-    brand.classList.contains('hidden') ? 'Show logo' : 'Hide logo';
-}
-
-function activateButton(ids, selected){
-  ids.forEach(id =>
-    document.getElementById(id).classList.remove('active')
-  );
-  document.getElementById(selected).classList.add('active');
-}
-
-function setLayout(layout){
-  document.body.classList.remove('stacked');
-
-  if(layout === 'stack'){
-    document.body.classList.add('stacked');
+// FIND HTML ELEMENT
+function getElement(...ids) {
+  for (const id of ids) {
+    const element = document.getElementById(id);
+    if (element) return element;
   }
-
-  activateButton(
-    ['autoBtn','sideBtn','stackBtn'],
-    layout === 'auto' ? 'autoBtn' :
-    layout === 'side' ? 'sideBtn' : 'stackBtn'
-  );
+  return null;
 }
 
-function setShow(show){
-  document.body.classList.remove('kick-only','yt-only');
-
-  if(show === 'kick') document.body.classList.add('kick-only');
-  if(show === 'yt') document.body.classList.add('yt-only');
-
-  activateButton(
-    ['bothBtn','kickBtn','ytBtn'],
-    show === 'both' ? 'bothBtn' :
-    show === 'kick' ? 'kickBtn' : 'ytBtn'
-  );
+// UPDATE TEXT
+function setText(ids, value) {
+  const element = getElement(...ids);
+  if (element) element.textContent = value;
 }
 
-function setNumbers(mode){
-  const separate = mode === 'separate';
+// UPDATE LIVE STATUS
+function updateStatus(platform, online) {
+  state[platform + "Online"] = online;
 
-  document.getElementById('ytStats').classList.toggle('hidden',!separate);
-  document.getElementById('combinedStat').classList.toggle('hidden',separate);
+  const ids = platform === "kick"
+    ? ["kick-status", "kickStatus", "kickStatusBadge"]
+    : ["youtube-status", "youtubeStatus", "youtubeStatusBadge"];
 
-  activateButton(
-    ['combinedBtn','separateBtn'],
-    separate ? 'separateBtn' : 'combinedBtn'
-  );
-}
+  const element = getElement(...ids);
 
-function getVideoId(value){
-  value = value.trim();
-  if(!value) return '';
+  if (!element) return;
 
-  try{
-    const url = new URL(value);
-
-    if(url.hostname.includes('youtu.be')){
-      return url.pathname.slice(1);
-    }
-
-    return url.searchParams.get('v') ||
-      url.pathname.split('/').filter(Boolean).pop();
-  }catch(e){
-    return value;
+  if (online === null) {
+    element.textContent = "STATUS UNKNOWN";
+    element.className = "status status-offline";
+  } else if (online) {
+    element.textContent = "LIVE";
+    element.className = "status status-online";
+  } else {
+    element.textContent = "OFFLINE";
+    element.className = "status status-offline";
   }
 }
 
-function saveSettings(){
-  const title = document.getElementById('titleInput').value.trim();
-  const videoId = getVideoId(videoInput.value);
+// SWITCH BETWEEN KICK AND YOUTUBE
+function showPlatform(platform) {
+  state.activePlatform = platform;
 
-  if(title){
-    document.getElementById('streamTitle').textContent = title;
-    document.title = title;
-    localStorage.setItem('mpgTitle',title);
+  const kickPanel = getElement(
+    "kick-chat",
+    "kickChat",
+    "kick-panel"
+  );
+
+  const youtubePanel = getElement(
+    "youtube-chat",
+    "youtubeChat",
+    "youtube-panel"
+  );
+
+  if (kickPanel) {
+    kickPanel.style.display =
+      platform === "kick" ? "" : "none";
   }
 
-  localStorage.setItem('mpgVideo',videoId);
-  loadYoutubeChat(videoId);
-
-  document.getElementById('settings').classList.remove('open');
-}
-
-function loadYoutubeChat(videoId){
-  const area = document.getElementById('youtubeChat');
-
-  if(!videoId){
-    area.className = 'chat-placeholder';
-    area.innerHTML =
-      '<strong>YouTube live chat</strong>' +
-      '<span>Add your current live video ID in Customize dashboard.</span>' +
-      '<a href="https://www.youtube.com/@madhupennemgaming" target="_blank">Open YouTube channel</a>';
-    return;
+  if (youtubePanel) {
+    youtubePanel.style.display =
+      platform === "youtube" ? "" : "none";
   }
 
-  const domain = location.hostname;
-  const url =
-    'https://www.youtube.com/live_chat?v=' +
-    encodeURIComponent(videoId) +
-    '&embed_domain=' +
-    encodeURIComponent(domain);
-
-  area.className = '';
-  area.innerHTML = '';
-
-  const frame = document.createElement('iframe');
-  frame.className = 'chat-frame';
-  frame.src = url;
-  frame.title = 'YouTube live chat';
-  frame.allowFullscreen = true;
-
-  area.appendChild(frame);
-}
-
-function reloadChat(type){
-  if(type === 'youtube'){
-    loadYoutubeChat(localStorage.getItem('mpgVideo') || '');
-  }else{
-    window.open(
-      'https://kick.com/madhupennemgaming',
-      '_blank'
+  document.querySelectorAll("[data-platform]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.platform === platform
     );
+  });
+}
+
+// NAVIGATION BUTTONS
+function setupNavigation() {
+  document.querySelectorAll("[data-platform]").forEach(button => {
+    button.addEventListener("click", () => {
+      showPlatform(button.dataset.platform);
+    });
+  });
+
+  document.querySelectorAll("[data-action]").forEach(button => {
+    button.addEventListener("click", () => {
+      if (button.dataset.action === "kick") {
+        showPlatform("kick");
+      }
+
+      if (button.dataset.action === "youtube") {
+        showPlatform("youtube");
+      }
+    });
+  });
+}
+
+// CHANNEL LINKS
+function setupChannelLinks() {
+  const kickLink = getElement("kick-link", "kickLink");
+  const youtubeLink = getElement(
+    "youtube-link",
+    "youtubeLink"
+  );
+
+  if (kickLink) {
+    kickLink.href = CONFIG.kickChannel;
+    kickLink.target = "_blank";
+    kickLink.rel = "noopener noreferrer";
+  }
+
+  if (youtubeLink) {
+    youtubeLink.href = CONFIG.youtubeChannel;
+    youtubeLink.target = "_blank";
+    youtubeLink.rel = "noopener noreferrer";
   }
 }
 
-function loadSavedSettings(){
-  const title = localStorage.getItem('mpgTitle');
-  const video = localStorage.getItem('mpgVideo');
+// REFRESH BUTTON
+function setupRefresh() {
+  const button = getElement(
+    "refresh-button",
+    "refreshButton"
+  );
 
-  if(title){
-    document.getElementById('titleInput').value = title;
-    document.getElementById('streamTitle').textContent = title;
-    document.title = title;
-  }
+  if (!button) return;
 
-  if(video){
-    videoInput.value = video;
-    loadYoutubeChat(video);
-  }
+  button.addEventListener("click", () => {
+    button.textContent = "Refreshing...";
+
+    refreshDashboard();
+
+    setTimeout(() => {
+      button.textContent = "Refresh";
+    }, 1000);
+  });
 }
 
-loadSavedSettings();
-setNumbers('separate');
+// DASHBOARD REFRESH
+async function refreshDashboard() {
+
+  // API connections will be added in the next step.
+  // Do not show fake LIVE status.
+
+  updateStatus("kick", null);
+  updateStatus("youtube", null);
+
+  setText(
+    ["last-updated", "lastUpdated"],
+    "Waiting for API connection"
+  );
+}
+
+// START DASHBOARD
+function initializeDashboard() {
+  setupNavigation();
+  setupChannelLinks();
+  setupRefresh();
+
+  showPlatform("kick");
+
+  refreshDashboard();
+
+  setInterval(
+    refreshDashboard,
+    CONFIG.refreshInterval
+  );
+
+  console.log(
+    "MADHU PENNEM GAMING dashboard loaded successfully"
+  );
+}
+
+// WAIT FOR HTML
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeDashboard
+  );
+} else {
+  initializeDashboard();
+}
