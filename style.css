@@ -1,123 +1,444 @@
 
-*{box-sizing:border-box}
-body{
- margin:0;background:#0b0b0d;color:#eee;
- font-family:Arial,Helvetica,sans-serif;font-size:14px
+/* =================================
+   MADHU PENNEM GAMING
+   STREAMING DASHBOARD STYLE
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080b12;
+  --panel: #111722;
+  --panel2: #171f2c;
+  --border: #263244;
+  --text: #f4f7fc;
+  --muted: #929db0;
+  --green: #00e676;
+  --red: #ff3d55;
+  --blue: #3987ff;
+  --purple: #8b5cf6;
 }
-button,input,select{font:inherit}
-button{
- background:#080808;color:#eee;border:1px solid #444;
- padding:10px 14px;border-radius:9px;cursor:pointer
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-button:hover{border-color:#ff8a20}
-button.active{background:#ff861b;color:#17100a;border-color:#ff861b}
-a{color:#e9c66d}
-.topbar{
- min-height:44px;padding:5px 12px;
- display:flex;align-items:center;gap:9px;flex-wrap:wrap;
- border-bottom:1px solid #333;background:#050505
+
+html {
+  scroll-behavior: smooth;
 }
-.brand{font-size:21px;font-weight:bold;color:#e65353}
-.status{border-radius:20px;padding:5px 12px;font-size:12px;font-weight:bold}
-.kick-status{background:#168b24;color:white}
-.yt-status{background:#a93d3d;color:white}
-.top-links{margin-left:auto;display:flex;gap:12px;align-items:center}
-.stream-title{
- color:#b9aaa9;padding:11px 13px;
- border-bottom:3px solid #303033;min-height:37px
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
-.stats{
- display:grid;grid-template-columns:1fr 1.4fr 1fr;
- border-bottom:1px solid #303033
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
-.stat{
- text-align:center;padding:10px 5px;
- border-right:1px solid #38383b;min-width:0
+
+button {
+  cursor: pointer;
 }
-.stat:last-child{border:0}
-.number{font-size:34px;font-weight:bold;line-height:1.15}
-.green{color:#62ec38}
-.orange{color:#ed8246}
-.red{color:#e85b58}
-.yellow{color:#f3c64a}
-.stat-label{color:#c4b5b1;font-size:13px;margin-top:4px}
-.controls{
- display:flex;align-items:center;gap:7px;
- flex-wrap:wrap;padding:7px 9px;border-bottom:1px solid #333
+
+/* MAIN CONTAINER */
+
+.container,
+.dashboard,
+.app,
+.main-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 20px;
 }
-.control-label{color:#bcaeaa;margin-right:2px}
-.livebar{
- padding:8px;display:flex;align-items:center;
- gap:9px;flex-wrap:wrap;border-bottom:1px solid #333
+
+/* HEADER */
+
+header,
+.topbar,
+.navbar {
+  background: #101722;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
 }
-.livebar select{
- background:#080808;color:#eee;border:1px solid #444;
- border-radius:9px;padding:11px;max-width:100%
+
+.brand,
+.logo,
+.site-title {
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
-.api-info{margin-left:auto;color:#bcaeaa;font-size:12px}
-.main{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.panel{min-width:0;border-right:1px solid #444}
-.panel:last-child{border-right:0}
-.panel-head{
- height:48px;padding:8px 10px;
- display:flex;align-items:center;gap:10px;border-bottom:1px solid #333
+
+header a,
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: .2s;
 }
-.panel-head strong{font-size:15px}
-.kick-heading{color:#61e846}
-.yt-heading{color:#e45c59}
-.panel-actions{margin-left:auto;display:flex;align-items:center;gap:9px}
-.panel-actions button{padding:7px 10px}
-.chat-frame{
- width:100%;height:420px;border:0;background:#0b0b0d;display:block
+
+header a:hover,
+nav a:hover {
+  color: var(--green);
 }
-.chat-placeholder{
- height:420px;display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- text-align:center;color:#9e9695;padding:15px;gap:12px
+
+/* MAIN TITLE */
+
+h1, h2, h3, h4 {
+  color: var(--text);
 }
-.chat-placeholder strong{color:#ddd;font-size:16px}
-.chat-placeholder a{font-size:13px}
-.youtube-stats{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- border-bottom:1px solid #444
+
+h1 {
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 800;
 }
-.youtube-stats .stat{padding:9px 5px}
-.youtube-stats .number{font-size:34px}
-.youtube-stats .stat-label{line-height:1.3}
-.bottom-stat{padding:8px;text-align:center;border-bottom:1px solid #444}
-.bottom-stat .number{font-size:36px}
-.bottom-stat .stat-label{line-height:1.3}
-.hidden{display:none!important}
-.settings{display:none;background:#171719;padding:14px;border-bottom:1px solid #444}
-.settings.open{display:block}
-.settings h3{margin:0 0 12px}
-.settings label{display:block;color:#ccc;margin:10px 0 5px}
-.settings input{
- width:100%;padding:10px;background:#080808;
- color:white;border:1px solid #555;border-radius:7px
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
 }
-.settings button{margin-top:12px}
-.note{font-size:12px;color:#aaa;line-height:1.5}
-body.kick-only .youtube-panel{display:none}
-body.kick-only .main{grid-template-columns:1fr}
-body.yt-only .kick-panel{display:none}
-body.yt-only .main{grid-template-columns:1fr}
-body.stacked .main{grid-template-columns:1fr}
-body.stacked .panel{border-right:0;border-bottom:1px solid #444}
-@media(max-width:600px){
- .topbar{gap:6px}
- .brand{font-size:17px}
- .top-links{margin-left:0}
- .stats .number{font-size:25px}
- .stat-label{font-size:11px}
- .controls{gap:5px}
- .controls button{padding:8px 9px;font-size:12px}
- .livebar select{width:100%}
- .api-info{margin-left:0}
- .youtube-stats .number{font-size:23px}
- .youtube-stats .stat-label{font-size:10px}
- .panel-head{padding:6px;font-size:12px}
- .panel-actions{gap:4px}
- .panel-actions button{font-size:11px;padding:6px}
- .chat-frame,.chat-placeholder{height:350px}
+
+h3 {
+  font-size: 17px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* CARDS */
+
+.card,
+.stat-card,
+.panel,
+.widget,
+.box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.18);
+  transition: border-color .2s, transform .2s;
+}
+
+.card:hover,
+.stat-card:hover,
+.panel:hover,
+.widget:hover {
+  border-color: #465a78;
+}
+
+/* STATISTICS */
+
+.stats,
+.stats-grid,
+.stat-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.stat-card h2,
+.stat-card h3 {
+  font-size: 27px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.stat-card p {
+  font-size: 13px;
+}
+
+/* STREAM STATUS */
+
+.status,
+.badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.online,
+.live,
+.status-online {
+  color: var(--green);
+  background: rgba(0,230,118,.12);
+  border: 1px solid rgba(0,230,118,.3);
+}
+
+.offline,
+.status-offline {
+  color: #ff6878;
+  background: rgba(255,61,85,.12);
+  border: 1px solid rgba(255,61,85,.3);
+}
+
+/* KICK AND YOUTUBE */
+
+.kick,
+.kick-card {
+  border-top: 3px solid var(--green);
+}
+
+.youtube,
+.youtube-card {
+  border-top: 3px solid var(--red);
+}
+
+/* STREAMING PANELS */
+
+.stream-grid,
+.chat-grid,
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.stream-panel,
+.chat-panel,
+.stream-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.stream-header,
+.chat-header,
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
+}
+
+.stream-content,
+.chat-content {
+  padding: 15px;
+  min-height: 300px;
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+.button {
+  border: 1px solid var(--border);
+  background: #202c3c;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+button:hover,
+.btn:hover,
+.button:hover {
+  background: #30415a;
+  border-color: var(--blue);
+}
+
+button.active,
+.btn.active,
+.active {
+  background: var(--blue);
+  color: white;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  color: white;
+  background: #0b111b;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #778397;
+}
+
+/* VIDEO */
+
+video,
+iframe {
+  max-width: 100%;
+}
+
+iframe {
+  border: none;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* LOGO VIDEO */
+
+.logo-video,
+.brand-video {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* NAVIGATION */
+
+.tabs,
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.tabs button,
+.nav-tabs button {
+  background: var(--panel2);
+}
+
+/* TABLES */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SCROLLBARS */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #35445a;
+  border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+  .stats,
+  .stats-grid,
+  .stat-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stream-grid,
+  .chat-grid,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .container,
+  .dashboard,
+  .app,
+  .main-container {
+    padding: 11px;
+  }
+
+  header,
+  .topbar,
+  .navbar {
+    padding: 13px;
+  }
+
+  .brand,
+  .logo,
+  .site-title {
+    font-size: 18px;
+  }
+
+  .stats,
+  .stats-grid,
+  .stat-container {
+    gap: 10px;
+  }
+
+  .stat-card,
+  .card,
+  .panel,
+  .widget {
+    padding: 13px;
+  }
+
+  .stat-card h2,
+  .stat-card h3 {
+    font-size: 21px;
+  }
+
+  .stream-content,
+  .chat-content {
+    min-height: 250px;
+  }
+
+  .tabs button,
+  .nav-tabs button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
 }
