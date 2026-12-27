@@ -1,3 +1,4 @@
+
 /* =========================================
    MADHU PENNEM GAMING
    LIVE STREAMING DASHBOARD
@@ -7,7 +8,10 @@ const CONFIG = {
   kickUsername: "madhupennemgaming",
   kickChannel: "https://kick.com/madhupennemgaming",
   youtubeChannel: "https://youtube.com/@madhupennemgaming",
-  refreshInterval: 30000
+  refreshInterval: 30000,
+
+  // We will add your backend URL here later.
+  kickFollowersApi: ""
 };
 
 const state = {
@@ -16,7 +20,6 @@ const state = {
   activePlatform: "kick"
 };
 
-// FIND HTML ELEMENT
 function getElement(...ids) {
   for (const id of ids) {
     const element = document.getElementById(id);
@@ -25,13 +28,11 @@ function getElement(...ids) {
   return null;
 }
 
-// UPDATE TEXT
 function setText(ids, value) {
   const element = getElement(...ids);
   if (element) element.textContent = value;
 }
 
-// UPDATE LIVE STATUS
 function updateStatus(platform, online) {
   state[platform + "Online"] = online;
 
@@ -40,7 +41,6 @@ function updateStatus(platform, online) {
     : ["youtube-status", "youtubeStatus", "youtubeStatusBadge"];
 
   const element = getElement(...ids);
-
   if (!element) return;
 
   if (online === null) {
@@ -55,20 +55,15 @@ function updateStatus(platform, online) {
   }
 }
 
-// SWITCH BETWEEN KICK AND YOUTUBE
 function showPlatform(platform) {
   state.activePlatform = platform;
 
   const kickPanel = getElement(
-    "kick-chat",
-    "kickChat",
-    "kick-panel"
+    "kick-chat", "kickChat", "kick-panel"
   );
 
   const youtubePanel = getElement(
-    "youtube-chat",
-    "youtubeChat",
-    "youtube-panel"
+    "youtube-chat", "youtubeChat", "youtube-panel"
   );
 
   if (kickPanel) {
@@ -89,7 +84,6 @@ function showPlatform(platform) {
   });
 }
 
-// NAVIGATION BUTTONS
 function setupNavigation() {
   document.querySelectorAll("[data-platform]").forEach(button => {
     button.addEventListener("click", () => {
@@ -110,13 +104,9 @@ function setupNavigation() {
   });
 }
 
-// CHANNEL LINKS
 function setupChannelLinks() {
   const kickLink = getElement("kick-link", "kickLink");
-  const youtubeLink = getElement(
-    "youtube-link",
-    "youtubeLink"
-  );
+  const youtubeLink = getElement("youtube-link", "youtubeLink");
 
   if (kickLink) {
     kickLink.href = CONFIG.kickChannel;
@@ -131,49 +121,78 @@ function setupChannelLinks() {
   }
 }
 
-// REFRESH BUTTON
 function setupRefresh() {
-  const button = getElement(
-    "refresh-button",
-    "refreshButton"
-  );
-
+  const button = getElement("refresh-button", "refreshButton");
   if (!button) return;
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     button.textContent = "Refreshing...";
-
-    refreshDashboard();
-
-    setTimeout(() => {
-      button.textContent = "Refresh";
-    }, 1000);
+    await refreshDashboard();
+    button.textContent = "Refresh";
   });
 }
 
-// DASHBOARD REFRESH
+// UPDATE THE EXISTING KICK FOLLOWERS NUMBER
+function updateKickFollowers(count) {
+  const number = document.querySelector(
+    '[data-item="kickFollowers"] .number'
+  );
+
+  if (!number) return;
+
+  number.textContent = Number(count).toLocaleString("en-IN");
+}
+
+// GET FOLLOWERS FROM OUR BACKEND
+async function refreshKickFollowers() {
+  if (!CONFIG.kickFollowersApi) {
+    updateKickFollowers("--");
+    console.log("Kick followers backend is not connected yet.");
+    return;
+  }
+
+  try {
+    const response = await fetch(CONFIG.kickFollowersApi);
+
+    if (!response.ok) {
+      throw new Error("Could not load Kick followers");
+    }
+
+    const data = await response.json();
+
+    if (
+      typeof data.followers !== "number" ||
+      !Number.isFinite(data.followers) ||
+      data.followers < 0
+    ) {
+      throw new Error("Invalid follower count received");
+    }
+
+    updateKickFollowers(data.followers);
+  } catch (error) {
+    console.error("Kick followers error:", error);
+  }
+}
+
 async function refreshDashboard() {
-
-  // API connections will be added in the next step.
-  // Do not show fake LIVE status.
-
+  // Do not display fake LIVE status.
   updateStatus("kick", null);
   updateStatus("youtube", null);
 
+  await refreshKickFollowers();
+
   setText(
     ["last-updated", "lastUpdated"],
-    "Waiting for API connection"
+    "Last checked: " + new Date().toLocaleTimeString()
   );
 }
 
-// START DASHBOARD
 function initializeDashboard() {
   setupNavigation();
   setupChannelLinks();
   setupRefresh();
 
   showPlatform("kick");
-
   refreshDashboard();
 
   setInterval(
@@ -181,12 +200,9 @@ function initializeDashboard() {
     CONFIG.refreshInterval
   );
 
-  console.log(
-    "MADHU PENNEM GAMING dashboard loaded successfully"
-  );
+  console.log("MADHU PENNEM GAMING dashboard loaded.");
 }
 
-// WAIT FOR HTML
 if (document.readyState === "loading") {
   document.addEventListener(
     "DOMContentLoaded",
